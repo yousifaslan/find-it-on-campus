@@ -1,0 +1,29 @@
+digraph Arch {
+  label="Technical Architecture — Layered (3-Tier) Architecture"; labelloc=t; fontsize=18; fontname="Helvetica-Bold";
+  rankdir=TB; nodesep=0.25; ranksep=0.45; compound=true;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#3b4a6b", fontname="Helvetica", fontsize=11, width=1.6];
+  edge [color="#3b4a6b", fontname="Helvetica", fontsize=10];
+
+  subgraph cluster_p {
+    label=<<b>PRESENTATION TIER</b> — Browser · HTML5 · CSS3 · JavaScript single-page app>; fontname="Helvetica"; style="rounded,filled"; fillcolor="#e3e9ff"; color="#2f5bea";
+    p1 [label="Login /\nRegister"]; p2 [label="Home &\nNotifications"]; p3 [label="Browse &\nSearch"];
+    p4 [label="Report Lost /\nFound"]; p5 [label="Item Detail\n& Claim"]; p6 [label="Security Office\nDashboard"];
+  }
+  subgraph cluster_a {
+    label=<<b>APPLICATION TIER</b> — Node.js 22 + Express 4>; fontname="Helvetica"; style="rounded,filled"; fillcolor="#eef7f1"; color="#18a058";
+    subgraph cluster_api { label="API layer"; style="rounded,dashed"; color="#8a94a8"; fillcolor="#f7fbf8";
+      a1 [label="REST router\n/api/*"]; a2 [label="Auth middleware\ntoken + roles"]; a3 [label="Validation +\nsecurity headers"]; a4 [label="Error handler"]; }
+    subgraph cluster_bl { label="Business layer"; style="rounded,dashed"; color="#8a94a8"; fillcolor="#f7fbf8";
+      b1 [label="LostFoundService\n«Facade»"]; b2 [label="MatchingService\n«Strategy»"]; b3 [label="Claim Decision\nTable"]; b4 [label="Item State\nMachine «State»"]; b5 [label="EventBus +\nNotifications «Observer»"]; }
+    subgraph cluster_dl { label="Data access layer"; style="rounded,dashed"; color="#8a94a8"; fillcolor="#f7fbf8";
+      r1 [label="Repositories «Repository»\nUser · Item · Match · Claim · Notification · Session\n(parameterized SQL)", width=5]; }
+  }
+  subgraph cluster_d {
+    label=<<b>DATA TIER</b> — SQLite (node:sqlite, file data.db)>; fontname="Helvetica"; style="rounded,filled"; fillcolor="#fff4d6"; color="#a87400";
+    d1 [shape=cylinder, label="users · sessions · items\nmatches · claims · notifications", fillcolor="#fffbe6", width=3.2];
+  }
+  p3 -> a2 [ltail=cluster_p, lhead=cluster_api, label="  HTTPS · JSON · Bearer token", penwidth=2];
+  a2 -> b1 [ltail=cluster_api, lhead=cluster_bl, penwidth=2];
+  b4 -> r1 [ltail=cluster_bl, lhead=cluster_dl, penwidth=2];
+  r1 -> d1 [ltail=cluster_dl, lhead=cluster_d, label="  SQL", penwidth=2];
+}

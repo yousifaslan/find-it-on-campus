@@ -1,0 +1,88 @@
+digraph PERT {
+label="PERT Chart (Activity-on-Node) — critical path in red"; labelloc=t; fontsize=18; fontname="Helvetica-Bold";
+rankdir=LR; nodesep=0.4; ranksep=0.6; node [shape=plaintext, fontname="Helvetica", fontsize=10]; edge [color="#3b4a6b"];
+Start [shape=circle, style=filled, fillcolor="#e3e9ff", label="Start"]; End [shape=doublecircle, style=filled, fillcolor="#e3e9ff", label="End"];
+A [label=<<table border="2" cellborder="1" cellspacing="0" color="#e0563b" bgcolor="#fdecea">
+<tr><td>ES 0.0</td><td><b>A</b></td><td>EF 2.0</td></tr>
+<tr><td colspan="3">Project planning &amp; team setup</td></tr>
+<tr><td>LS 0.0</td><td>te 2.00</td><td>LF 2.0</td></tr>
+<tr><td colspan="3">slack 0.0</td></tr></table>>];
+B [label=<<table border="2" cellborder="1" cellspacing="0" color="#e0563b" bgcolor="#fdecea">
+<tr><td>ES 2.0</td><td><b>B</b></td><td>EF 6.3</td></tr>
+<tr><td colspan="3">Fact-finding (survey, interview)</td></tr>
+<tr><td>LS 2.0</td><td>te 4.33</td><td>LF 6.3</td></tr>
+<tr><td colspan="3">slack 0.0</td></tr></table>>];
+C [label=<<table border="2" cellborder="1" cellspacing="0" color="#3b4a6b" bgcolor="#ffffff">
+<tr><td>ES 2.0</td><td><b>C</b></td><td>EF 7.0</td></tr>
+<tr><td colspan="3">Literature &amp; market review</td></tr>
+<tr><td>LS 5.3</td><td>te 5.00</td><td>LF 10.3</td></tr>
+<tr><td colspan="3">slack 3.3</td></tr></table>>];
+D [label=<<table border="2" cellborder="1" cellspacing="0" color="#e0563b" bgcolor="#fdecea">
+<tr><td>ES 6.3</td><td><b>D</b></td><td>EF 9.3</td></tr>
+<tr><td colspan="3">Requirements analysis</td></tr>
+<tr><td>LS 6.3</td><td>te 3.00</td><td>LF 9.3</td></tr>
+<tr><td colspan="3">slack 0.0</td></tr></table>>];
+E [label=<<table border="2" cellborder="1" cellspacing="0" color="#e0563b" bgcolor="#fdecea">
+<tr><td>ES 9.3</td><td><b>E</b></td><td>EF 13.5</td></tr>
+<tr><td colspan="3">Analysis models</td></tr>
+<tr><td>LS 9.3</td><td>te 4.17</td><td>LF 13.5</td></tr>
+<tr><td colspan="3">slack 0.0</td></tr></table>>];
+F [label=<<table border="2" cellborder="1" cellspacing="0" color="#3b4a6b" bgcolor="#ffffff">
+<tr><td>ES 9.3</td><td><b>F</b></td><td>EF 12.5</td></tr>
+<tr><td colspan="3">Architecture &amp; alternatives</td></tr>
+<tr><td>LS 10.3</td><td>te 3.17</td><td>LF 13.5</td></tr>
+<tr><td colspan="3">slack 1.0</td></tr></table>>];
+G [label=<<table border="2" cellborder="1" cellspacing="0" color="#e0563b" bgcolor="#fdecea">
+<tr><td>ES 13.5</td><td><b>G</b></td><td>EF 17.5</td></tr>
+<tr><td colspan="3">Software design (UML)</td></tr>
+<tr><td>LS 13.5</td><td>te 4.00</td><td>LF 17.5</td></tr>
+<tr><td colspan="3">slack 0.0</td></tr></table>>];
+H [label=<<table border="2" cellborder="1" cellspacing="0" color="#e0563b" bgcolor="#fdecea">
+<tr><td>ES 17.5</td><td><b>H</b></td><td>EF 23.7</td></tr>
+<tr><td colspan="3">Database &amp; backend</td></tr>
+<tr><td>LS 17.5</td><td>te 6.17</td><td>LF 23.7</td></tr>
+<tr><td colspan="3">slack 0.0</td></tr></table>>];
+I [label=<<table border="2" cellborder="1" cellspacing="0" color="#3b4a6b" bgcolor="#ffffff">
+<tr><td>ES 17.5</td><td><b>I</b></td><td>EF 22.8</td></tr>
+<tr><td colspan="3">Frontend screens</td></tr>
+<tr><td>LS 18.3</td><td>te 5.33</td><td>LF 23.7</td></tr>
+<tr><td colspan="3">slack 0.8</td></tr></table>>];
+J [label=<<table border="2" cellborder="1" cellspacing="0" color="#3b4a6b" bgcolor="#ffffff">
+<tr><td>ES 12.5</td><td><b>J</b></td><td>EF 15.5</td></tr>
+<tr><td colspan="3">Feasibility &amp; value analysis</td></tr>
+<tr><td>LS 23.8</td><td>te 3.00</td><td>LF 26.8</td></tr>
+<tr><td colspan="3">slack 11.3</td></tr></table>>];
+K [label=<<table border="2" cellborder="1" cellspacing="0" color="#e0563b" bgcolor="#fdecea">
+<tr><td>ES 23.7</td><td><b>K</b></td><td>EF 26.8</td></tr>
+<tr><td colspan="3">Testing</td></tr>
+<tr><td>LS 23.7</td><td>te 3.17</td><td>LF 26.8</td></tr>
+<tr><td colspan="3">slack 0.0</td></tr></table>>];
+L [label=<<table border="2" cellborder="1" cellspacing="0" color="#e0563b" bgcolor="#fdecea">
+<tr><td>ES 26.8</td><td><b>L</b></td><td>EF 31.0</td></tr>
+<tr><td colspan="3">Report, slides, video</td></tr>
+<tr><td>LS 26.8</td><td>te 4.17</td><td>LF 31.0</td></tr>
+<tr><td colspan="3">slack 0.0</td></tr></table>>];
+M [label=<<table border="2" cellborder="1" cellspacing="0" color="#e0563b" bgcolor="#fdecea">
+<tr><td>ES 31.0</td><td><b>M</b></td><td>EF 32.0</td></tr>
+<tr><td colspan="3">Presentation</td></tr>
+<tr><td>LS 31.0</td><td>te 1.00</td><td>LF 32.0</td></tr>
+<tr><td colspan="3">slack 0.0</td></tr></table>>];
+Start -> A [color="#e0563b", penwidth=3];
+A -> B [color="#e0563b", penwidth=3];
+A -> C [color="#3b4a6b", penwidth=1];
+B -> D [color="#e0563b", penwidth=3];
+D -> E [color="#e0563b", penwidth=3];
+C -> F [color="#3b4a6b", penwidth=1];
+D -> F [color="#3b4a6b", penwidth=1];
+E -> G [color="#e0563b", penwidth=3];
+F -> G [color="#3b4a6b", penwidth=1];
+G -> H [color="#e0563b", penwidth=3];
+G -> I [color="#3b4a6b", penwidth=1];
+F -> J [color="#3b4a6b", penwidth=1];
+H -> K [color="#e0563b", penwidth=3];
+I -> K [color="#3b4a6b", penwidth=1];
+J -> L [color="#3b4a6b", penwidth=1];
+K -> L [color="#e0563b", penwidth=3];
+L -> M [color="#e0563b", penwidth=3];
+M -> End [color="#e0563b", penwidth=3];
+}

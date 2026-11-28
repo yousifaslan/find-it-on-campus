@@ -1,0 +1,80 @@
+@startuml
+!include _style.iuml
+title Entity–Relationship Diagram (Database Design)
+hide circle
+skinparam linetype ortho
+
+entity users {
+  * id : INTEGER <<PK>>
+  --
+  * name : TEXT
+  * email : TEXT <<UNIQUE>>
+  * password_hash : TEXT
+  * role : TEXT (student|staff|admin)
+  * created_at : TEXT
+}
+entity sessions {
+  * token : TEXT <<PK>>
+  --
+  * user_id : INTEGER <<FK>>
+  * expires_at : TEXT
+}
+entity items {
+  * id : INTEGER <<PK>>
+  --
+  * type : TEXT (lost|found)
+  * title : TEXT
+  * category : TEXT
+  * description : TEXT
+  color : TEXT
+  brand : TEXT
+  * location : TEXT
+  * event_date : TEXT
+  * status : TEXT
+  * reporter_id : INTEGER <<FK>>
+  * created_at / updated_at : TEXT
+}
+entity matches {
+  * id : INTEGER <<PK>>
+  --
+  * lost_item_id : INTEGER <<FK>>
+  * found_item_id : INTEGER <<FK>>
+  * score : INTEGER
+  * status : TEXT
+  * created_at : TEXT
+  UNIQUE(lost_item_id, found_item_id)
+}
+entity claims {
+  * id : INTEGER <<PK>>
+  --
+  * found_item_id : INTEGER <<FK>>
+  lost_item_id : INTEGER <<FK>>
+  * claimant_id : INTEGER <<FK>>
+  * proof_text : TEXT
+  * status : TEXT
+  id_checked : INTEGER
+  proof_matches : INTEGER
+  decision_reason : TEXT
+  handover_code : TEXT
+  decided_by : INTEGER <<FK>>
+  decided_at / returned_at : TEXT
+}
+entity notifications {
+  * id : INTEGER <<PK>>
+  --
+  * user_id : INTEGER <<FK>>
+  * message : TEXT
+  item_id : INTEGER <<FK>>
+  * is_read : INTEGER
+  * created_at : TEXT
+}
+
+users ||--o{ sessions
+users ||--o{ items : reports
+users ||--o{ claims : submits
+users ||--o{ notifications : receives
+items ||--o{ matches : "lost side"
+items ||--o{ matches : "found side"
+items ||--o{ claims : "is claimed"
+items |o--o{ notifications : about
+@enduml

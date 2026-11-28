@@ -1,0 +1,26 @@
+@startuml
+!include _style.iuml
+title State Machine Diagram — Item (Found Item Lifecycle)
+
+[*] --> OPEN : item reported
+OPEN --> MATCHED : match found\n[score >= 50]
+MATCHED --> OPEN : all matches dismissed
+OPEN --> CLAIM_PENDING : claim submitted
+MATCHED --> CLAIM_PENDING : claim submitted
+CLAIM_PENDING --> CLAIM_PENDING : NEED_ID / NEED_ADMIN
+CLAIM_PENDING --> MATCHED : claim rejected\n[has matches]
+CLAIM_PENDING --> OPEN : claim rejected\n[no matches]
+CLAIM_PENDING --> APPROVED : claim approved\n/ generate handover code
+APPROVED --> RETURNED : correct code entered\n/ notify owner and finder
+OPEN --> EXPIRED : 30 days without claim
+MATCHED --> EXPIRED : 30 days without claim
+OPEN --> CANCELLED : reporter cancels
+MATCHED --> CANCELLED : reporter cancels
+RETURNED --> [*]
+EXPIRED --> [*] : donated / disposed
+CANCELLED --> [*]
+
+state CLAIM_PENDING : entry / notify Security Office
+state APPROVED : entry / notify owner with code
+state OPEN : details hidden from public
+@enduml

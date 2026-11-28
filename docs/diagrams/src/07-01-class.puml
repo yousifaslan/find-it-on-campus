@@ -1,0 +1,156 @@
+@startuml
+!include _style.iuml
+title Class Diagram — Find It On Campus
+hide empty members
+skinparam linetype ortho
+
+package "Domain (database entities)" {
+  class User {
+    +id: int
+    +name: string
+    +email: string
+    -passwordHash: string
+    +role: Role
+    +createdAt: datetime
+  }
+  enum Role {
+    STUDENT
+    STAFF
+    ADMIN
+  }
+  class Item {
+    +id: int
+    +type: ItemType
+    +title: string
+    +category: string
+    +description: string
+    +color: string
+    +brand: string
+    +location: string
+    +eventDate: date
+    +status: ItemStatus
+  }
+  enum ItemType {
+    LOST
+    FOUND
+  }
+  enum ItemStatus {
+    OPEN
+    MATCHED
+    CLAIM_PENDING
+    APPROVED
+    RETURNED
+    EXPIRED
+    CANCELLED
+  }
+  class Match {
+    +id: int
+    +score: int
+    +status: suggested|dismissed|claimed
+  }
+  class Claim {
+    +id: int
+    +proofText: string
+    +status: pending|approved|rejected|returned
+    +idChecked: bool
+    +proofMatches: bool
+    +decisionReason: string
+    +handoverCode: string
+  }
+  class Notification {
+    +id: int
+    +message: string
+    +isRead: bool
+  }
+  class Session {
+    +token: string
+    +expiresAt: datetime
+  }
+}
+
+package "Business layer" {
+  class LostFoundService <<Facade>> {
+    +reportItem(user, input): Result
+    +listItems(user, filters): Item[]
+    +getItem(user, id): Details
+    +cancelItem(user, id): Item
+    +dismissMatch(user, matchId)
+    +submitClaim(user, data): Claim
+    +decideClaim(user, claimId, checks): Decision
+    +handOver(user, claimId, code): Claim
+    +runExpiry(user): int
+    +stats(user): Stats
+    -validateItem(input): Item
+    -toPublic(item, user): Item
+  }
+  class MatchingService {
+    -threshold: int
+    +setStrategy(s: MatchingStrategy)
+    +findMatches(item, candidates): Match[]
+  }
+  interface MatchingStrategy <<Strategy>> {
+    +score(lost, found): int
+  }
+  class WeightedScoreStrategy {
+    -weights
+    +score(lost, found): int
+  }
+  class CategoryLocationStrategy {
+    +score(lost, found): int
+  }
+  class ClaimDecisionTable {
+    +RULES: Rule[5]
+    +decideClaim(conditions): Decision
+  }
+  class ItemStateMachine <<State>> {
+    +TRANSITIONS
+    +canTransition(from, to): bool
+    +assertTransition(from, to)
+  }
+  class EventBus <<Observer subject>> {
+    +on(event, handler)
+    +emit(event, data)
+  }
+  class NotificationSubscriber <<Observer>> {
+    +onMatchFound()
+    +onClaimSubmitted()
+    +onClaimDecided()
+    +onItemReturned()
+  }
+}
+
+package "Data access layer (Repository)" {
+  class UserRepository
+  class ItemRepository
+  class MatchRepository
+  class ClaimRepository
+  class NotificationRepository
+  class SessionRepository
+}
+
+User "1" -- "0..*" Item : reports >
+User "1" -- "0..*" Claim : submits >
+User "1" -- "0..*" Notification : receives >
+User "1" -- "0..*" Session
+Item "1" -- "0..*" Match : lost side
+Item "1" -- "0..*" Match : found side
+Item "1" -- "0..*" Claim : claimed in >
+Claim "0..*" -- "0..1" Item : links lost report >
+User -- Role
+Item -- ItemType
+Item -- ItemStatus
+
+LostFoundService --> MatchingService
+LostFoundService --> ClaimDecisionTable
+LostFoundService --> ItemStateMachine
+LostFoundService --> EventBus
+LostFoundService --> ItemRepository
+LostFoundService --> MatchRepository
+LostFoundService --> ClaimRepository
+LostFoundService --> UserRepository
+MatchingService o--> MatchingStrategy
+MatchingStrategy <|.. WeightedScoreStrategy
+MatchingStrategy <|.. CategoryLocationStrategy
+EventBus --> NotificationSubscriber : notifies
+NotificationSubscriber --> NotificationRepository
+@enduml

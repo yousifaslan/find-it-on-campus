@@ -1,0 +1,56 @@
+@startuml
+!include _style.iuml
+title Activity Diagram 2 — Claim, Review and Handover
+
+|Student (Owner)|
+start
+:Open found item\n(details are hidden);
+:Describe hidden details as proof;
+:Submit claim;
+|System|
+if (Own item or already claimed?) then (yes)
+  :Reject request;
+  stop
+else (no)
+endif
+:Save claim (pending)\nand set item CLAIM_PENDING;
+:Notify Security Office;
+|Security Office|
+:Compare proof with hidden details;
+:Check student ID card;
+:Tick "ID checked" / "Proof matches";
+|System|
+:Apply decision table;
+if (Proof matches?) then (no)
+  :R1 REJECT\nitem back to OPEN/MATCHED;
+  :Notify owner;
+  stop
+else (yes)
+endif
+if (ID checked?) then (no)
+  :R2 NEED_ID\n(claim stays pending);
+  stop
+else (yes)
+endif
+if (High-value AND not admin?) then (yes)
+  :R4 NEED_ADMIN\n(claim stays pending);
+  stop
+else (no)
+endif
+:R3/R5 APPROVE;
+:Generate 6-digit handover code\nand set item APPROVED;
+:Notify owner with code;
+|Student (Owner)|
+:Go to Security Office\nand show code;
+|Security Office|
+:Enter code;
+|System|
+if (Code correct?) then (no)
+  :Show "wrong code";
+  stop
+else (yes)
+endif
+:Set found + lost item RETURNED\nand claim returned;
+:Notify owner and finder;
+stop
+@enduml

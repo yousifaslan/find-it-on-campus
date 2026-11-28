@@ -1,0 +1,45 @@
+@startuml
+!include _style.iuml
+title Sequence Diagram 1 — Report Lost Item and Auto-Match
+autonumber
+actor Student
+participant "Web UI\n(app.js)" as UI
+participant "REST API\n(api.js)" as API
+participant "LostFoundService" as SVC
+participant "MatchingService\n(WeightedScore)" as MS
+participant "ItemRepository" as IR
+participant "MatchRepository" as MR
+participant "EventBus" as BUS
+database "SQLite" as DB
+
+Student -> UI : fill form and press "Report lost item"
+UI -> API : POST /api/items {type:"lost", ...}\nAuthorization: Bearer token
+API -> API : authenticate(token)
+API -> SVC : reportItem(user, input)
+SVC -> SVC : validateItem(input)
+alt invalid input
+  SVC --> API : error 400
+  API --> UI : {error}
+  UI --> Student : show validation message
+else valid
+  SVC -> IR : create(item)
+  IR -> DB : INSERT INTO items
+  SVC -> IR : openOfType("found")
+  IR -> DB : SELECT ... status IN (OPEN, MATCHED)
+  IR --> SVC : candidates
+  SVC -> MS : findMatches(item, candidates)
+  loop each candidate
+    MS -> MS : score = category + location + date + keywords
+  end
+  MS --> SVC : matches (score >= 50)
+  loop each match
+    SVC -> MR : upsert(lostId, foundId, score)
+    SVC -> IR : setStatus(id, MATCHED)
+    SVC -> BUS : emit("match.found")
+    BUS ->> BUS : NotificationSubscriber saves\nnotifications for owner and finder
+  end
+  SVC --> API : {item, matchCount}
+  API --> UI : 201 Created
+  UI --> Student : "Reported! 1 possible match found"
+end
+@enduml

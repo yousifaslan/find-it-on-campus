@@ -1,0 +1,38 @@
+@startuml
+!include _style.iuml
+title Activity Diagram 1 — Report an Item and Auto-Match
+
+|Student / Finder|
+start
+:Open "Report lost" or "Report found";
+:Fill title, category, location,\ndate, color, brand, description;
+:Submit form;
+|System|
+if (Input valid?) then (no)
+  :Show validation errors;
+  |Student / Finder|
+  :Correct the form;
+  detach
+else (yes)
+endif
+|System|
+:Save item with status OPEN;
+:Load OPEN/MATCHED items of the opposite type\n(excluding the reporter's own items);
+while (More candidates?) is (yes)
+  :Score = category(40) + location(20)\n+ date(20) + keywords(20);
+  if (Score >= 50?) then (yes)
+    :Save match;
+    :Set both items to MATCHED;
+    fork
+      :Notify lost-item owner;
+    fork again
+      :Notify finder;
+    end fork
+  else (no)
+  endif
+endwhile (no)
+:Return item and number of matches;
+|Student / Finder|
+:See item page with matches\n(or "we will notify you");
+stop
+@enduml

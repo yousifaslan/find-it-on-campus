@@ -1,0 +1,41 @@
+digraph Level1 {
+  label="DFD — Level 1 Diagram: Process 4.0 Manage Claims"; labelloc=t; fontsize=18; fontname="Helvetica-Bold";
+  rankdir=LR; nodesep=0.55; ranksep=1.1;
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9, color="#3b4a6b"];
+
+  node [shape=box, style="filled", fillcolor="#e3e9ff", penwidth=2, width=1.4];
+  Student; Staff [label="Security\nOffice Staff"]; Admin;
+
+  node [shape=box, style="rounded,filled", fillcolor="#fff4d6", color="#a87400", penwidth=1.5, width=1.8];
+  P41 [label=<<b>4.1</b><br/>Receive<br/>Claim>];
+  P42 [label=<<b>4.2</b><br/>Validate<br/>Claim>];
+  P43 [label=<<b>4.3</b><br/>Present Hidden<br/>Details to Staff>];
+  P44 [label=<<b>4.4</b><br/>Apply Decision<br/>Table>];
+  P45 [label=<<b>4.5</b><br/>Generate<br/>Handover Code>];
+  P46 [label=<<b>4.6</b><br/>Update Item<br/>Status>];
+  P6 [label=<<b>6.0</b><br/>Notify Users>, style="rounded,dashed", fillcolor="#ffffff"];
+
+  node [shape=record, style="filled", fillcolor="#f1f3f8", color="#555", penwidth=1, width=1.5];
+  D2 [label="D2 | Items"]; D4 [label="D4 | Claims"]; D1 [label="D1 | Users"];
+
+  Student -> P41 [label="claim + proof text"];
+  P41 -> P42 [label="claim request"];
+  D2 -> P42 [label="item type, status,\nreporter"];
+  P42 -> Student [label="error (own item /\nalready claimed)"];
+  P42 -> D4 [label="pending claim"];
+  P42 -> P46 [label="CLAIM_PENDING"];
+  D4 -> P43 [label="pending claim"];
+  D2 -> P43 [label="hidden details"];
+  P43 -> Staff [label="proof vs details"];
+  Staff -> P44 [label="ID checked,\nproof matches"];
+  Admin -> P44 [label="admin approval"];
+  D1 -> P44 [label="decider role"];
+  P44 -> D4 [label="decision + rule"];
+  P44 -> P45 [label="APPROVE"];
+  P44 -> P46 [label="REJECT"];
+  P45 -> D4 [label="handover code"];
+  P45 -> P46 [label="APPROVED"];
+  P46 -> D2 [label="new status"];
+  P44 -> P6 [label="decision event"];
+}

@@ -1,0 +1,13 @@
+@startuml
+!include _style.iuml
+title State Machine Diagram — Claim
+
+[*] --> pending : student submits claim
+pending --> pending : NEED_ID (R2)\nNEED_ADMIN (R4)
+pending --> rejected : REJECT (R1)
+pending --> approved : APPROVE (R3 / R5)\n/ create 6-digit code
+approved --> returned : staff enters correct code
+approved --> approved : wrong code entered
+rejected --> [*]
+returned --> [*]
+@enduml

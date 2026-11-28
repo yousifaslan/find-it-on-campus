@@ -1,0 +1,41 @@
+@startuml
+!include _style.iuml
+title Component Diagram — Find It On Campus
+
+package "Client (Web Browser)" {
+  [Single-Page Web UI\n(index.html, app.js, styles.css)] as UI
+}
+
+package "Node.js Server (Express)" {
+  [Static File Server] as Static
+  [Security Headers &\nJSON Parser] as MW
+  [Auth Middleware\n(token, roles)] as Auth
+  [REST API Router\n(/api/*)] as API
+  [LostFoundService\n(Facade)] as SVC
+  [Matching Service\n(Strategy)] as Match
+  [Claim Decision Table] as DT
+  [Item State Machine] as SM
+  [Event Bus +\nNotification Subscriber\n(Observer)] as Bus
+  [Auth Service\n(scrypt, tokens, codes)] as AuthSvc
+  [Repositories\n(User, Item, Match, Claim,\nNotification, Session)] as Repo
+}
+
+database "SQLite database\n(data.db)" as DB
+
+interface "HTTPS / JSON" as HTTP
+UI -- HTTP
+HTTP - MW
+UI ..> Static : loads files
+MW --> Auth
+Auth --> API
+Auth ..> Repo : find session
+API --> SVC
+API --> AuthSvc
+SVC --> Match
+SVC --> DT
+SVC --> SM
+SVC --> Bus
+SVC --> Repo
+Bus --> Repo
+Repo --> DB : SQL (node:sqlite)
+@enduml

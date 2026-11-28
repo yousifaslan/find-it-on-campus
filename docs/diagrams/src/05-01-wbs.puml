@@ -1,0 +1,36 @@
+@startwbs
+!include _style.iuml
+title Work Breakdown Structure (WBS)
+* 0 Find It On Campus
+** 1 Project Management
+*** 1.1 Team setup & roles
+*** 1.2 Planning (WBS, PERT, Gantt)
+*** 1.3 Effort estimation (FPA, COCOMO)
+*** 1.4 Weekly coordination
+** 2 Analysis
+*** 2.1 Fact-finding (survey, interview)
+*** 2.2 Literature & market review
+*** 2.3 Requirements (FR, NFR)
+*** 2.4 Analysis models\n(use case, activity, DFD, decision table)
+** 3 Design
+*** 3.1 Architecture & alternatives
+*** 3.2 UML design\n(class, sequence, state, component, deployment)
+*** 3.3 Database design
+*** 3.4 UI design
+** 4 Implementation
+*** 4.1 Database & repositories
+*** 4.2 Backend services & API
+*** 4.3 Frontend screens
+** 5 Testing
+*** 5.1 Test cases
+*** 5.2 Automated tests
+*** 5.3 Bug fixing
+** 6 Value & Feasibility
+*** 6.1 Feasibility analysis
+*** 6.2 Cost–benefit, NPV, ROI, payback
+** 7 Delivery
+*** 7.1 Report
+*** 7.2 Slides
+*** 7.3 Video
+*** 7.4 Presentation & live demo
+@endwbs

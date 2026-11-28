@@ -1,0 +1,50 @@
+@startuml
+!include _style.iuml
+title Sequence Diagram 2 — Claim, Decision Table and Handover
+autonumber
+actor Student
+actor "Security / Admin" as Staff
+participant "REST API" as API
+participant "LostFoundService" as SVC
+participant "ClaimDecisionTable" as DT
+participant "ItemStateMachine" as SM
+participant "ClaimRepository" as CR
+participant "EventBus" as BUS
+
+Student -> API : POST /api/claims {foundItemId, proofText}
+API -> SVC : submitClaim(user, data)
+SVC -> SM : assertTransition(MATCHED, CLAIM_PENDING)
+SVC -> CR : create(claim)
+SVC -> BUS : emit("claim.submitted")
+API --> Student : 201 claim pending
+
+Staff -> API : GET /api/claims?status=pending
+API --> Staff : claims + hidden item details
+Staff -> API : POST /api/claims/{id}/decide\n{idChecked, proofMatches}
+API -> SVC : decideClaim(user, id, checks)
+SVC -> DT : decideClaim({idChecked, proofMatches,\nhighValue, byAdmin})
+DT --> SVC : {rule, action, reason}
+alt action = APPROVE
+  SVC -> SM : assertTransition(CLAIM_PENDING, APPROVED)
+  SVC -> CR : update(status=approved, handoverCode=6 digits)
+else action = REJECT
+  SVC -> CR : update(status=rejected)
+  note right: item goes back to OPEN / MATCHED
+else NEED_ID / NEED_ADMIN
+  SVC -> CR : update(reason) — stays pending
+end
+SVC -> BUS : emit("claim.decided")
+API --> Staff : decision (e.g. "R5 → APPROVE")
+
+Student -> Staff : shows 6-digit code at the office
+Staff -> API : POST /api/claims/{id}/handover {code}
+API -> SVC : handOver(user, id, code)
+alt code correct
+  SVC -> SM : assertTransition(APPROVED, RETURNED)
+  SVC -> CR : update(status=returned)
+  SVC -> BUS : emit("item.returned")
+  API --> Staff : 200 case closed
+else wrong code
+  API --> Staff : 400 "Handover code is wrong"
+end
+@enduml

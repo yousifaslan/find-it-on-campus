@@ -1,0 +1,60 @@
+digraph Level0 {
+  label="DFD — Level 0 Diagram"; labelloc=t; fontsize=18; fontname="Helvetica-Bold";
+  rankdir=TB; nodesep=0.6; ranksep=0.9; splines=true;
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9, color="#3b4a6b"];
+
+  node [shape=box, style="filled", fillcolor="#e3e9ff", penwidth=2, width=1.4];
+  Student; Staff [label="Security\nOffice Staff"]; Admin;
+
+  node [shape=box, style="rounded,filled", fillcolor="#fff4d6", color="#a87400", penwidth=1.5, width=1.8];
+  P1 [label=<<b>1.0</b><br/>Manage<br/>Accounts>];
+  P2 [label=<<b>2.0</b><br/>Record Item<br/>Reports>];
+  P3 [label=<<b>3.0</b><br/>Match<br/>Items>];
+  P4 [label=<<b>4.0</b><br/>Manage<br/>Claims>];
+  P5 [label=<<b>5.0</b><br/>Hand Over<br/>Items>];
+  P6 [label=<<b>6.0</b><br/>Notify<br/>Users>];
+  P7 [label=<<b>7.0</b><br/>Statistics &amp;<br/>Expiry>];
+
+  node [shape=record, style="filled", fillcolor="#f1f3f8", color="#555", penwidth=1, width=1.6];
+  D1 [label="D1 | Users"]; D2 [label="D2 | Items"]; D3 [label="D3 | Matches"];
+  D4 [label="D4 | Claims"]; D5 [label="D5 | Notifications"]; D6 [label="D6 | Sessions"];
+
+  Student -> P1 [label="registration,\ncredentials"];
+  P1 -> D1 [label="user record"];
+  P1 -> D6 [label="session token"];
+  P1 -> Student [label="token"];
+
+  Student -> P2 [label="lost/found report"];
+  Staff -> P2 [label="found report"];
+  P2 -> D2 [label="new item"];
+  P2 -> P3 [label="new item"];
+  D2 -> P3 [label="open items"];
+  P3 -> D3 [label="match + score"];
+  P3 -> D2 [label="status MATCHED"];
+  P3 -> P6 [label="match event"];
+
+  Student -> P4 [label="claim + proof"];
+  D2 -> P4 [label="item details"];
+  P4 -> D4 [label="claim / decision"];
+  P4 -> Staff [label="pending claim +\nhidden details"];
+  Staff -> P4 [label="ID / proof check"];
+  Admin -> P4 [label="high-value approval"];
+  P4 -> D2 [label="item status"];
+  P4 -> P6 [label="decision event"];
+
+  Staff -> P5 [label="handover code"];
+  D4 -> P5 [label="approved claim"];
+  P5 -> D4 [label="returned"];
+  P5 -> D2 [label="RETURNED"];
+  P5 -> P6 [label="returned event"];
+
+  P6 -> D5 [label="notification"];
+  D5 -> P6 [label="unread notifications"];
+  P6 -> Student [label="notifications"];
+
+  Admin -> P7 [label="expiry command"];
+  D2 -> P7 [label="item data"];
+  P7 -> D2 [label="EXPIRED"];
+  P7 -> Staff [label="statistics"];
+}

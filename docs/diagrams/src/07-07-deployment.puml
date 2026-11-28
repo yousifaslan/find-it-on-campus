@@ -1,0 +1,24 @@
+@startuml
+!include _style.iuml
+title Deployment Diagram — Find It On Campus
+
+node "Student / Staff Device" <<device>> {
+  node "Web Browser\n(Chrome, Safari, Firefox)" <<execution environment>> {
+    artifact "index.html\napp.js\nstyles.css" as FE
+  }
+}
+
+node "University Server / Cloud VM\n(Ubuntu Linux)" <<device>> {
+  node "Reverse Proxy\n(Nginx, TLS certificate)" <<execution environment>> as Nginx
+  node "Node.js 22+ Runtime" <<execution environment>> {
+    artifact "server.js\n(Express app + src/)" as BE
+  }
+  database "data.db\n(SQLite file)" as DB
+  artifact "Daily backup\n(cron job)" as BK
+}
+
+FE --> Nginx : HTTPS :443\nJSON over REST
+Nginx --> BE : HTTP :3000\n(localhost)
+BE --> DB : file I/O
+DB ..> BK : nightly copy
+@enduml

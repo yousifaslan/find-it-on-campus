@@ -1,0 +1,20 @@
+digraph Context {
+  label="DFD — Context Diagram (Level -1)\nFind It On Campus"; labelloc=t; fontsize=18; fontname="Helvetica-Bold";
+  rankdir=LR; nodesep=0.8; ranksep=2.2; fontname="Helvetica";
+  node [fontname="Helvetica", fontsize=12];
+  edge [fontname="Helvetica", fontsize=10, color="#3b4a6b"];
+
+  Student [shape=box, style="filled", fillcolor="#e3e9ff", label="Student", width=1.6, height=0.8, penwidth=2];
+  Staff [shape=box, style="filled", fillcolor="#e3e9ff", label="Security Office\nStaff", width=1.6, height=0.8, penwidth=2];
+  Admin [shape=box, style="filled", fillcolor="#e3e9ff", label="Admin", width=1.6, height=0.8, penwidth=2];
+  P0 [shape=box, style="rounded,filled", fillcolor="#fff4d6", color="#a87400", penwidth=2, width=2.6, height=2,
+      label=<<b>0</b><br/>━━━━━━━━━━<br/>Find It On<br/>Campus System>];
+
+  Student -> P0 [label="registration data,\nlogin credentials,\nlost/found reports,\nclaim + proof"];
+  P0 -> Student [label="match notifications,\nclaim decision,\nhandover code,\nitem lists"];
+  Staff -> P0 [label="found reports,\nverification results\n(ID / proof),\nhandover code"];
+  P0 -> Staff [label="pending claims +\nhidden details,\nstatistics"];
+  Admin -> P0 [label="high-value approvals,\nexpiry command"];
+  P0 -> Admin [label="statistics,\nexpiry result"];
+  {rank=same; Staff; Admin}
+}

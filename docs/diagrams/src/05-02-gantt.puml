@@ -1,0 +1,38 @@
+@startgantt
+!include _style.iuml
+title Gantt Chart — Find It On Campus (Nov 2 – Dec 6, 2026)
+Project starts 2026-11-02
+printscale daily zoom 2
+saturday are open
+sunday are open
+[A. Project planning & team setup] as [A] starts 2026-11-02 and lasts 2 days
+[A] is colored in #e0563b
+[B. Fact-finding (survey, interview)] as [B] starts 2026-11-04 and lasts 5 days
+[B] is colored in #e0563b
+[C. Literature & market review] as [C] starts 2026-11-04 and lasts 5 days
+[C] is colored in #7b95f0
+[D. Requirements analysis] as [D] starts 2026-11-09 and lasts 3 days
+[D] is colored in #e0563b
+[E. Analysis models] as [E] starts 2026-11-12 and lasts 4 days
+[E] is colored in #e0563b
+[F. Architecture & alternatives] as [F] starts 2026-11-12 and lasts 3 days
+[F] is colored in #7b95f0
+[G. Software design (UML)] as [G] starts 2026-11-16 and lasts 4 days
+[G] is colored in #e0563b
+[H. Database & backend] as [H] starts 2026-11-20 and lasts 6 days
+[H] is colored in #e0563b
+[I. Frontend screens] as [I] starts 2026-11-20 and lasts 5 days
+[I] is colored in #7b95f0
+[J. Feasibility & value analysis] as [J] starts 2026-11-15 and lasts 3 days
+[J] is colored in #7b95f0
+[K. Testing] as [K] starts 2026-11-26 and lasts 3 days
+[K] is colored in #e0563b
+[L. Report, slides, video] as [L] starts 2026-11-29 and lasts 4 days
+[L] is colored in #e0563b
+[M. Presentation] as [M] starts 2026-12-03 and lasts 1 days
+[M] is colored in #e0563b
+[Final submission] happens 2026-12-06
+legend
+ red = critical path task  ·  blue = task with slack
+endlegend
+@endgantt

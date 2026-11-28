@@ -1,0 +1,51 @@
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam ArrowColor #3b4a6b
+skinparam BackgroundColor #FFFFFF
+skinparam ActorBorderColor #2f5bea
+skinparam ActorBackgroundColor #eef2ff
+skinparam usecase {
+  BackgroundColor #eef2ff
+  BorderColor #2f5bea
+}
+skinparam class {
+  BackgroundColor #f8f9fd
+  BorderColor #3b4a6b
+  HeaderBackgroundColor #e3e9ff
+}
+skinparam activity {
+  BackgroundColor #eef2ff
+  BorderColor #2f5bea
+  DiamondBackgroundColor #fff4d6
+  DiamondBorderColor #a87400
+}
+skinparam state {
+  BackgroundColor #eef2ff
+  BorderColor #2f5bea
+}
+skinparam sequence {
+  ParticipantBackgroundColor #eef2ff
+  ParticipantBorderColor #2f5bea
+  LifeLineBorderColor #8a94a8
+  ActorBackgroundColor #eef2ff
+}
+skinparam component {
+  BackgroundColor #eef2ff
+  BorderColor #2f5bea
+}
+skinparam node {
+  BackgroundColor #f8f9fd
+  BorderColor #3b4a6b
+}
+skinparam database {
+  BackgroundColor #fff4d6
+  BorderColor #a87400
+}
+skinparam package {
+  BackgroundColor #ffffff
+  BorderColor #8a94a8
+}
+skinparam noteBackgroundColor #fffbe6
+skinparam noteBorderColor #d9b200
