@@ -53,7 +53,7 @@ One missing item = grade 50 instead of 100. Deadline: **Sun 6 Dec 2026, 23:59**.
 
 ## Things only the team can do
 - [ ] Send the 8-question survey today and collect 15–20 real answers (Ferhad)
-- [ ] Fix Ward's student ID in the registration Excel (21090114 vs 210901114) before 30 Nov
+- [ ] Fix Ward's student ID in the registration Excel to 210901114 (it shows 21090114)
 - [ ] Record the 2-minute video
 - [ ] Each member reads their explain sheet and can explain their part
 - [ ] All 8 approve the Contribution Matrix
