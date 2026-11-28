@@ -1,54 +1,24 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Presentation Script — Group 10</title>
-<style>
-  @page { size: A4; margin: 14mm 15mm; }
-  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11.5pt; line-height: 1.45; color: #1d2433; }
-  h1 { font-size: 19pt; margin: 0 0 2px; color: #16234a; }
-  .sub { color: #6b7385; font-size: 10.5pt; margin-bottom: 12px; }
-  .slide { border: 1px solid #d8deea; border-radius: 8px; padding: 8px 12px; margin: 0 0 9px; page-break-inside: avoid; }
-  .head { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 3px; }
-  .head .who { color: #2f5bea; }
-  .head .time { color: #6b7385; font-weight: normal; }
-  .say { margin: 0; }
-  .act { color: #e0563b; font-style: italic; }
-  .box { background: #f1f4fb; border-radius: 8px; padding: 8px 12px; font-size: 10.5pt; }
-  .box ul { margin: 4px 0 0 18px; padding: 0; }
-</style>
-</head>
-<body>
-<h1>Find It On Campus · Presentation Script</h1>
-<div class="sub">SWE307 · Group 10 · 7 slides · about 3 minutes total. Read only your part, slowly and clearly.</div>
-
-<div class="slide"><div class="head"><span>Slide 1 · Title</span><span class="who">Yousif</span><span class="time">15 sec</span></div>
-<p class="say">Hello, we are Group 10. Our project is Find It On Campus, a lost-and-found system for İstinye University. It matches lost and found items automatically, protects owners with hidden details, and only hands items over after a verified check.</p></div>
-
-<div class="slide"><div class="head"><span>Slide 2 · Problem</span><span class="who">Ferhad</span><span class="time">25 sec</span></div>
-<p class="say">Today, lost items are handled in WhatsApp and Instagram groups, where posts get buried. The security desk has no searchable record and nothing links a lost report to a found item. And there is no check that the person collecting an item is the real owner. Our document review found no lost-and-found procedure on the university website. The fishbone diagram groups 18 causes into people, process, technology, communication, policy and environment.</p></div>
-
-<div class="slide"><div class="head"><span>Slide 3 · Solution</span><span class="who">Ward</span><span class="time">30 sec</span></div>
-<p class="say">Our solution has four steps. One: students report a lost or found item in under a minute. Two: the system scores every new report against open reports: 40 points for the same category, 20 for the same place, 20 for a close date and 20 for matching keywords. At 50 percent or more, both people are notified. Three: found items hide their details, so the owner has to describe them to claim. Four: the Security Office applies a decision table, and the owner gets a one-time code that staff enter at handover.</p></div>
-
-<div class="slide"><div class="head"><span>Slide 4 · Diagrams</span><span class="who">Khalid + Abdulrahman</span><span class="time">25 sec</span></div>
-<p class="say"><b>Khalid:</b> We modelled the system with all required diagrams. The use case diagram has 17 use cases and four actors. The DFDs go from the context diagram to Level 0 with seven processes and to Level 1 for claims.<br>
-<b>Abdulrahman:</b> The class diagram shows three layers, and the state machine controls the item lifecycle from Open to Returned. Claims are approved with a decision table that we reduced from 16 rules to 5. All diagrams are in the report.</p></div>
-
-<div class="slide"><div class="head"><span>Slide 5 · Architecture</span><span class="who">Saleh</span><span class="time">25 sec</span></div>
-<p class="say">The system has three tiers: a web app in the browser, a Node.js and Express server, and an SQLite database. Inside the server we use five design patterns: Strategy so the matching algorithm can be replaced, Observer for notifications, Repository to keep all SQL in one layer, State for valid status changes, and Facade as one entry point. For security we hash passwords with scrypt, check roles, expire tokens after 12 hours, and ask for KVKK consent.</p></div>
-
-<div class="slide"><div class="head"><span>Slide 6 · Value</span><span class="who">Bashir</span><span class="time">25 sec</span></div>
-<p class="say">We compared four alternatives with a weighted decision matrix. Our custom web app scored 4.5 out of 5, ahead of a commercial SaaS, a Google Form with WhatsApp, and a native mobile app. It costs 126,000 TL once and 37,200 TL per year. Thanks to about 210 more items returned and staff time saved, the NPV over three years is 204,008 TL, the ROI is 185 percent, and it pays back in 10.4 months.</p></div>
-
-<div class="slide"><div class="head"><span>Slide 7 · Live demo</span><span class="who">Yousif (talks) + Çınar (laptop)</span><span class="time">35 sec</span></div>
-<p class="say">Now a quick live demo. <span class="act">(Çınar logs in as Ayşe.)</span> Ayşe has a 91 percent match for her lost earbuds. She claims them by describing the hidden details. <span class="act">(Log in as Security.)</span> The earbuds are a high-value item, so rule R4 asks for an admin. <span class="act">(Log in as Admin.)</span> The admin approves and Ayşe gets a six-digit code. Staff enter the code and the case is closed. All 17 automated tests pass. Our estimate was 135.66 function points and COCOMO gave 3.09 person-months, close to our real effort. Thank you!</p></div>
-
-<div class="box"><b>For the demo laptop (Çınar / Yousif)</b>
-<ul>
-<li>Before class: <code>npm run reset</code> then <code>npm start</code>, open <b>localhost:3000</b>.</li>
-<li>Logins (password <b>demo1234</b>): click the demo buttons on the login page: Student Ayşe, Security staff, Admin.</li>
-<li>If the demo fails: show the screenshots in report section 5.12 instead.</li>
-</ul></div>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Presentation Script — Group 10</title><style>
+@page { size: A4; margin: 13mm 14mm; } body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.42; color: #1d2433; }
+h1 { font-size: 18pt; margin: 0 0 2px; color: #2b1f4a; } .sub { color: #6b7385; font-size: 10pt; margin-bottom: 10px; }
+.slide { border: 1px solid #ddd6ee; border-radius: 8px; padding: 7px 11px; margin: 0 0 7px; page-break-inside: avoid; }
+.head { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 2px; } .who { color: #8e4c8c; } .time { color: #6b7385; font-weight: normal; }
+p { margin: 0; } .act { color: #d46ba8; font-style: italic; } .box { background: #f3f0fa; border-radius: 8px; padding: 7px 11px; font-size: 10pt; } .box ul { margin: 3px 0 0 18px; padding: 0; }
+</style></head><body><h1>Find It On Campus · Presentation Script</h1>
+<div class="sub">SWE307 · Group 10 · 14 slides · about 3.4 minutes. Read only your part, slowly and clearly.</div>
+<div class="slide"><div class="head"><span>Slide 1 · Title</span><span class="who">Yousif</span><span class="time">10 sec</span></div><p>Hello, we are Group 10. Our project is Find It On Campus: one place where students report lost and found items, the system matches them automatically, and items are returned only after a verified check.</p></div>
+<div class="slide"><div class="head"><span>Slide 2 · Problem</span><span class="who">Ferhad</span><span class="time">15 sec</span></div><p>Today lost items are handled in WhatsApp and Instagram groups, where posts get buried. The security desk has no searchable record and nothing links lost to found. There is no check that the collector is the real owner, and the university website has no lost-and-found procedure. Our fishbone diagram groups 18 causes into six categories.</p></div>
+<div class="slide"><div class="head"><span>Slide 3 · Objectives &amp; stakeholders</span><span class="who">Ferhad</span><span class="time">12 sec</span></div><p>Our five objectives are: one official channel, automatic matching, returning items only to real owners, raising the return rate from 25 to 60 percent, and KVKK-safe data. The system serves four groups: students, finders, the Security Office and university management.</p></div>
+<div class="slide"><div class="head"><span>Slide 4 · Fact-finding &amp; requirements</span><span class="who">Ward</span><span class="time">13 sec</span></div><p>We collected facts with a student survey and a document review of university websites and the KVKK law. From that we wrote 15 functional and 10 non-functional requirements. The key functions are reporting, matching, notifications, hidden details, claims, the decision table and the handover code.</p></div>
+<div class="slide"><div class="head"><span>Slide 5 · Process model &amp; planning</span><span class="who">Yousif</span><span class="time">13 sec</span></div><p>We used an incremental model with three increments, because the deadline was fixed and we needed working software early. Function Point Analysis gave 135.66 function points and COCOMO estimated 3.09 person-months, very close to our real effort. PERT shows a 32-day critical path.</p></div>
+<div class="slide"><div class="head"><span>Slide 6 · Our solution</span><span class="who">Ward</span><span class="time">15 sec</span></div><p>The solution works in four steps. Students report an item in under a minute. The system scores every new report: 40 points for category, 20 for place, 20 for date and 20 for keywords, and at 50 percent both sides are notified. Found items hide their details, so the owner must describe them. Then a decision table approves the claim and a one-time code closes the case.</p></div>
+<div class="slide"><div class="head"><span>Slide 7 · Analysis models</span><span class="who">Khalid</span><span class="time">15 sec</span></div><p>Our analysis models are the use case diagram with 17 use cases, activity diagrams, and data flow diagrams from the context level to Level 1. Claims are decided by a decision table with four conditions: ID checked, proof matches, high-value item, and admin. We reduced its 16 rules to 5.</p></div>
+<div class="slide"><div class="head"><span>Slide 8 · Software design</span><span class="who">Abdulrahman</span><span class="time">13 sec</span></div><p>The class diagram shows three layers: domain entities, business services and repositories. Sequence diagrams show how a report is matched and how a claim is approved and handed over. The state machine makes sure an item only moves from Open to Matched, Claim pending, Approved and Returned.</p></div>
+<div class="slide"><div class="head"><span>Slide 9 · Technical architecture</span><span class="who">Saleh</span><span class="time">15 sec</span></div><p>The system has three tiers: a web app in the browser, a Node.js and Express server, and an SQLite database. We use five design patterns: Strategy for matching, Observer for notifications, Repository for SQL, State for item status and Facade as one entry point. Passwords are hashed, roles are checked, tokens expire, and users give KVKK consent.</p></div>
+<div class="slide"><div class="head"><span>Slide 10 · Alternative approaches</span><span class="who">Bashir</span><span class="time">13 sec</span></div><p>We compared four alternatives on six weighted criteria: cost, time, features, privacy, access and maintainability. Our custom web app scored 4.5 out of 5. A commercial SaaS keeps student data abroad, a Google Form with WhatsApp cannot match or verify, and a native app needs installing and more time.</p></div>
+<div class="slide"><div class="head"><span>Slide 11 · Value &amp; benefit analysis</span><span class="who">Bashir</span><span class="time">15 sec</span></div><p>The system costs 126,000 TL once and 37,200 TL per year. It returns about 210 more items a year and saves Security Office time, worth 260,500 TL a year at full use. Over three years at a 30 percent discount rate, the NPV is 204,008 TL, the ROI is 185 percent, and the payback period is 10.4 months.</p></div>
+<div class="slide"><div class="head"><span>Slide 12 · Testing &amp; feasibility</span><span class="who">Çınar</span><span class="time">13 sec</span></div><p>We wrote 17 automated tests for the decision table, the state machine, matching, security and the full claim flow, and all 17 pass. The project is feasible operationally, technically, legally under KVKK, on schedule with a 98 percent chance of finishing on time, and economically.</p></div>
+<div class="slide"><div class="head"><span>Slide 13 · Working system</span><span class="who">Yousif (talks) + Çınar (laptop)</span><span class="time">30 sec</span></div><p>Now the live demo. <span class="act">(Çınar logs in as Ayşe.)</span> Ayşe sees a 91 percent match for her lost earbuds and claims them by describing the hidden details. <span class="act">(Log in as Security.)</span> The earbuds are high value, so rule R4 asks for an admin. <span class="act">(Log in as Admin.)</span> The admin approves and Ayşe gets a six-digit code. Staff enter the code, and the case is closed.</p></div>
+<div class="slide"><div class="head"><span>Slide 14 · Conclusion</span><span class="who">Yousif</span><span class="time">10 sec</span></div><p>To conclude: we defined a real campus problem, designed the system with full analysis and design models, showed its value with NPV and ROI, and built a working, tested application. Thank you, we are happy to take questions.</p></div>
+<div class="box"><b>Demo laptop (Çınar / Yousif)</b><ul><li>Before class: <code>npm run reset</code>, then <code>npm start</code>, open <b>localhost:3000</b>.</li>
+<li>Use the demo buttons on the login page (password <b>demo1234</b>): Student Ayşe, Security staff, Admin.</li><li>If the demo fails, show the screenshots in report section 5.12.</li></ul></div></body></html>
