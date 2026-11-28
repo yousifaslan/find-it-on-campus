@@ -9,7 +9,7 @@ A [label=<<table border="2" cellborder="1" cellspacing="0" color="#e0563b" bgcol
 <tr><td colspan="3">slack 0.0</td></tr></table>>];
 B [label=<<table border="2" cellborder="1" cellspacing="0" color="#e0563b" bgcolor="#fdecea">
 <tr><td>ES 2.0</td><td><b>B</b></td><td>EF 6.3</td></tr>
-<tr><td colspan="3">Fact-finding (survey, interview)</td></tr>
+<tr><td colspan="3">Fact-finding (survey, documents)</td></tr>
 <tr><td>LS 2.0</td><td>te 4.33</td><td>LF 6.3</td></tr>
 <tr><td colspan="3">slack 0.0</td></tr></table>>];
 C [label=<<table border="2" cellborder="1" cellspacing="0" color="#3b4a6b" bgcolor="#ffffff">

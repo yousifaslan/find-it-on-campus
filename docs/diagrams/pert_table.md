@@ -1,7 +1,7 @@
 | Task | Activity | Pred. | o | m | p | te | Var | ES | EF | LS | LF | Slack | Critical |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | A | Project planning & team setup | — | 1 | 2 | 3 | 2.00 | 0.111 | 0.00 | 2.00 | 0.00 | 2.00 | 0.00 | YES |
-| B | Fact-finding (survey, interview) | A | 3 | 4 | 7 | 4.33 | 0.444 | 2.00 | 6.33 | 2.00 | 6.33 | 0.00 | YES |
+| B | Fact-finding (survey, documents) | A | 3 | 4 | 7 | 4.33 | 0.444 | 2.00 | 6.33 | 2.00 | 6.33 | 0.00 | YES |
 | C | Literature & market review | A | 3 | 5 | 7 | 5.00 | 0.444 | 2.00 | 7.00 | 5.33 | 10.33 | 3.33 |  |
 | D | Requirements analysis | B | 2 | 3 | 4 | 3.00 | 0.111 | 6.33 | 9.33 | 6.33 | 9.33 | 0.00 | YES |
 | E | Analysis models | D | 3 | 4 | 6 | 4.17 | 0.250 | 9.33 | 13.50 | 9.33 | 13.50 | 0.00 | YES |

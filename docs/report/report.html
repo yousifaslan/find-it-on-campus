@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find It On Campus — SWE307 Term Project Report (Group 10)</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  @page wide { size: A4 landscape; margin: 12mm 12mm; }
+  .wide { page: wide; }
+  .wide figure img { max-height: 170mm; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d2433; }
+  h1 { font-size: 22pt; margin: 0 0 6px; }
+  h2 { font-size: 15pt; color: #2148c4; border-bottom: 2px solid #2148c4; padding-bottom: 3px; margin: 0 0 10px; page-break-before: always; }
+  h3 { font-size: 12pt; margin: 16px 0 6px; color: #1d2433; }
+  h4 { font-size: 10.5pt; margin: 12px 0 4px; }
+  p { margin: 4px 0 8px; text-align: justify; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 9pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #b9c0d0; padding: 3px 5px; vertical-align: top; text-align: left; }
+  th { background: #e3e9ff; }
+  td.num, th.num { text-align: right; }
+  tr.crit td { background: #fdecea; }
+  tr.total td { font-weight: bold; background: #f1f3f8; }
+  figure { margin: 8px 0 14px; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 225mm; border: 1px solid #e3e6ee; }
+  figcaption { font-size: 9pt; color: #555; margin-top: 4px; font-style: italic; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .shots figure { margin: 0 0 6px; }
+  .formula { font-family: Menlo, Consolas, monospace; font-size: 9pt; background: #f5f6fa; border-left: 3px solid #2148c4; padding: 6px 10px; margin: 6px 0 10px; white-space: pre-wrap; }
+  .todo { background: #fff4b3; border: 1px dashed #c9a200; padding: 2px 4px; }
+  .box { border: 1px solid #b9c0d0; background: #f8f9fd; padding: 8px 12px; margin: 8px 0; }
+  .cover { text-align: center; padding-top: 30mm; }
+  .cover .sub { font-size: 13pt; color: #555; }
+  .cover table { width: 85%; margin: 20px auto; font-size: 10pt; }
+  .toc { columns: 2; font-size: 10pt; }
+  .toc div { margin: 2px 0; }
+  ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  .small { font-size: 9pt; }
+  a { color: #2148c4; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="sub">İstinye University · SWE307 Software Systems Analysis and Design · Fall 2026</div>
+  <h1 style="font-size:30pt;margin-top:24px">🔎 Find It On Campus</h1>
+  <div class="sub">A campus lost-and-found system with automatic matching,<br>privacy-safe claims and verified handover</div>
+  <p style="text-align:center;margin-top:18px">Term Project Report — Group 10<br>Instructor: Dr. Alper ÖNER<br>Submission: 6 December 2026</p>
+  <table>
+    <tr><th>#</th><th>Student</th><th>Student ID</th><th>Section</th><th>Role</th></tr>
+    <tr><td>1</td><td>Yousif Aslan (leader)</td><td>2309115995</td><td>1</td><td>Project Manager, Lead Developer</td></tr>
+    <tr><td>2</td><td>Ferhad Ali</td><td>220911686</td><td>1</td><td>Business Analyst</td></tr>
+    <tr><td>3</td><td>Ward Ayad</td><td>21090114</td><td>1</td><td>Systems Analyst (behaviour)</td></tr>
+    <tr><td>4</td><td>Khalid Ahmed Hagi-Ainte</td><td>220911368</td><td>1</td><td>Systems Analyst (data &amp; rules), Researcher</td></tr>
+    <tr><td>5</td><td>Saleh Almasaadi</td><td>2409115323</td><td>2</td><td>System Architect</td></tr>
+    <tr><td>6</td><td>Abdulrahman Mansour</td><td>2309116475</td><td>2</td><td>Software Designer</td></tr>
+    <tr><td>7</td><td>Çınar Sabancı</td><td>2409115637</td><td>2</td><td>UX/UI Designer, QA / Tester</td></tr>
+    <tr><td>8</td><td>Bashir Alzoubi</td><td>2409115364</td><td>2</td><td>Value / Finance Analyst</td></tr>
+  </table>
+  <p style="text-align:center">Source code: <a href="https://github.com/yousifaslan/find-it-on-campus">https://github.com/yousifaslan/find-it-on-campus</a></p>
+</div>
+
+<h2 style="border:none">Contents</h2>
+<div class="toc">
+  <div>5.1 Executive Summary</div><div>5.2 Problem Definition, Scope and Stakeholders</div><div>5.3 Academic Literature Review</div>
+  <div>5.4 Fact-Finding and Requirements Analysis</div><div>5.5 Software Process Model and Project Management</div><div>5.6 Analysis Models</div>
+  <div>5.7 Software Design</div><div>5.8 Technical Architecture</div><div>5.9 Alternative Approaches</div><div>5.10 Feasibility Analysis</div>
+  <div>5.11 Value and Benefit Analysis</div><div>5.12 Implementation and Testing</div><div>5.13 Team Roles and Contribution Matrix</div>
+  <div>5.14 AI Usage Statement</div><div>5.15 References</div>
+</div>
+
+<!-- ============ 5.1 ============ -->
+<h2>5.1 Executive Summary</h2>
+<p><b>Problem.</b> At İstinye University, lost items are handled informally: owners post in WhatsApp or Instagram groups, finders leave items with the security desk, and there is no central record, no matching between lost and found reports, and no reliable way to check that the person collecting an item is its real owner. Our document review found no lost-and-found procedure on the university website. Many items are therefore never returned, and students and security staff lose time.</p>
+<p><b>Solution.</b> <i>Find It On Campus</i> is a web application where students report lost or found items in under a minute. A weighted matching algorithm (category, location, date and keywords) compares every new report with open reports of the opposite type and notifies both sides when the score is 50% or higher. Identifying details of found items are hidden from the public, so a claimant must describe them. The Security Office reviews each claim with a formal decision table (student ID, proof, high-value item, admin approval). After approval, the owner receives a one-time 6-digit handover code that staff must enter to close the case.</p>
+<p><b>Architecture.</b> A three-tier layered architecture: a single-page web client, a Node.js/Express REST API with a business layer (Facade, Strategy, State, Observer and Repository patterns), and an SQLite database. Security measures include scrypt password hashing, expiring session tokens, role-based access control, parameterised SQL and KVKK consent at registration.</p>
+<p><b>Value.</b> With the assumptions shown in Section 5.11 (600 reported items per year, return rate rising from 25% to 60%), the system has a one-time cost of 126,000 TL and operating costs of 37,200 TL per year. Over three years it gives an <b>NPV of 204,008 TL</b> at a 30% discount rate, an <b>ROI of 185.1%</b> and a <b>payback period of 0.87 years (10.4 months)</b>.</p>
+<p><b>Results.</b> The application works end to end: reporting, automatic matching, notifications, claims, decision-table approval, code-verified handover, 30-day expiry and an office dashboard. All 17 automated test cases pass. Function Point Analysis gives 135.66 FP, and Basic COCOMO estimates 3.09 person-months, close to the team's actual effort of about 3.16 person-months.</p>
+
+<!-- ============ 5.2 ============ -->
+<h2>5.2 Problem Definition, Scope and Stakeholders</h2>
+<h3>5.2.1 Problem statement</h3>
+<p>Students and staff at İstinye University lose items such as phones, earbuds, wallets, keys and student ID cards every day. There is no single, official channel for reporting them. Lost-item posts in group chats are quickly buried, finders do not know where to take items, and the security desk has no searchable record or matching method. When someone asks for an item, there is no structured check of ownership, which is a risk for valuable items. As a result, items are returned slowly or not at all, and both students and staff waste time.</p>
+<h3>5.2.2 Objectives</h3>
+<table>
+<tr><th>ID</th><th>Objective</th><th>Measure</th></tr>
+<tr><td>O1</td><td>Provide one official channel to report lost and found items</td><td>A report can be submitted in under 1 minute</td></tr>
+<tr><td>O2</td><td>Match lost and found reports automatically</td><td>Matches with a score of 50% or more are suggested immediately and both parties are notified</td></tr>
+<tr><td>O3</td><td>Return items only to their real owners</td><td>Every handover passes the decision table and a one-time code</td></tr>
+<tr><td>O4</td><td>Increase the return rate of found items</td><td>From an assumed 25% today to 60% (Section 5.11)</td></tr>
+<tr><td>O5</td><td>Protect personal data (KVKK)</td><td>Explicit consent at registration; found-item details hidden from the public</td></tr>
+</table>
+<h3>5.2.3 Scope</h3>
+<table>
+<tr><th style="width:50%">In scope</th><th>Out of scope</th></tr>
+<tr><td><ul>
+<li>Registration with KVKK consent, login and logout, roles (student, staff, admin)</li>
+<li>Reporting lost and found items (category, location, date, description)</li>
+<li>Automatic matching and in-app notifications</li>
+<li>Browsing and searching items; hidden details for found items</li>
+<li>Claims, decision-table review and handover with a one-time code</li>
+<li>Cancelling reports, dismissing wrong matches</li>
+<li>30-day expiry of unclaimed found items; office statistics</li>
+</ul></td><td><ul>
+<li>Native iOS/Android apps (the web app is responsive and works on phones)</li>
+<li>Photo upload and image recognition</li>
+<li>E-mail / SMS notifications</li>
+<li>Integration with the university student information system or single sign-on</li>
+<li>Physical storage, delivery or shipping of items</li>
+<li>Payments or rewards for finders</li>
+</ul></td></tr>
+</table>
+<h3>5.2.4 Stakeholder list and analysis</h3>
+<table>
+<tr><th>Stakeholder</th><th>Role / interest</th><th>Influence</th><th>Interest</th><th>Strategy</th></tr>
+<tr><td>Students (owners)</td><td>Want lost items back quickly and safely</td><td>Medium</td><td>High</td><td>Keep informed, involve in survey</td></tr>
+<tr><td>Students and staff (finders)</td><td>Want an easy way to hand items in and know the result</td><td>Low</td><td>Medium</td><td>Keep informed</td></tr>
+<tr><td>Security Office staff</td><td>Daily users; record items, verify owners, hand over</td><td>High</td><td>High</td><td>Manage closely</td></tr>
+<tr><td>System administrator</td><td>Approves high-value claims, runs expiry, maintains system</td><td>High</td><td>Medium</td><td>Keep satisfied</td></tr>
+<tr><td>University management</td><td>Decides on adoption and budget; campus reputation</td><td>High</td><td>Low</td><td>Keep satisfied</td></tr>
+<tr><td>IT department</td><td>Hosts and backs up the system</td><td>Medium</td><td>Low</td><td>Monitor, consult on hosting</td></tr>
+<tr><td>KVKK data protection officer</td><td>Ensures lawful processing of personal data</td><td>High</td><td>Medium</td><td>Consult on privacy notice</td></tr>
+<tr><td>Project team and instructor</td><td>Build and evaluate the system</td><td>High</td><td>High</td><td>Manage closely</td></tr>
+</table>
+
+<!-- ============ 5.3 ============ -->
+<h2>5.3 Academic Literature Review</h2>
+<h3>5.3.1 Lost-and-found systems</h3>
+<p><b>Shahzan and Arbaiy (2025)</b> describe a web-based lost-and-found management system for Universiti Tun Hussein Onn Malaysia that replaces the informal tracking of items through messaging groups. They report that messaging groups are less efficient and less safe. This is the same problem we observed at our campus, and it supports our choice of a central web system.</p>
+<p><b>Murugiah and Mat Nawi (2025)</b> present <i>FindItHere</i>, a web application that matches lost and found items for a university. Like our system, it focuses on matching reports instead of only listing them, which confirms that matching is the key feature that makes a digital system better than a notice board.</p>
+<p><b>Zhou et al. (2024)</b> propose <i>LostNet</i>, a MobileNetV2-based neural network with CBAM attention that matches photos of lost items with photos taken when found items are registered, reporting high accuracy on their image data set. Image matching needs a large training set and GPU resources; our system therefore uses text and metadata matching, and lists photo matching as future work.</p>
+<p><b>Dhanawardhana et al. (2025)</b> combine an SBERT text model with a Siamese image network and add location and time features to prioritise recent activity and places. Their use of location and time as matching features supports our weighted score, which also gives points for the same location and a close date.</p>
+<h3>5.3.2 Engineering foundations used in our design</h3>
+<p><b>Fielding and Taylor (2002)</b> define the REST architectural style (stateless client–server interaction, uniform interface, resources identified by URIs). Our API follows these principles: resources such as <code>/api/items</code> and <code>/api/claims</code>, standard HTTP methods and status codes, and a stateless token in every request.</p>
+<p><b>Prechelt et al. (2001)</b> ran a controlled experiment with professional developers and found that design patterns can make maintenance easier, especially when the patterns are clearly documented, but can also add unnecessary complexity. We therefore used only patterns with a clear reason (Section 5.7.5) and marked each one in the code comments.</p>
+<p><b>Spiekermann (2012)</b> discusses the challenges of <i>privacy by design</i> and argues that privacy must be built into systems from the start, using legal principles as a guide. We applied this by collecting only the minimum personal data, hiding found-item details, and requiring explicit KVKK consent.</p>
+<h3>5.3.3 Effort estimation</h3>
+<p><b>Albrecht and Gaffney (1983)</b> introduced function points as a weighted sum of inputs, outputs, inquiries and files, and showed that they predict development effort and code size. <b>Boehm et al. (1995)</b> describe COCOMO 2.0 and its family of sizing models (object points, function points, lines of code). <b>Jørgensen and Shepperd (2007)</b> review 304 cost-estimation studies and recommend using more than one estimation method. Following this advice, we used both Function Point Analysis and COCOMO (Section 5.5).</p>
+<h3>5.3.4 Existing products on the market</h3>
+<table>
+<tr><th>Product</th><th>Target</th><th>Main features</th><th>Limitations for our campus</th></tr>
+<tr><td>Crowdfind</td><td>Universities, event venues</td><td>Cloud lost-property inventory, barcode tracking</td><td>Commercial subscription; data stored by a foreign provider; English only</td></tr>
+<tr><td>iLost for Business</td><td>Airports, transport, business</td><td>SaaS for the full lost-and-found process; owners search and claim online</td><td>Designed for transport hubs; paid; data abroad</td></tr>
+<tr><td>Chargerback</td><td>Hotels, airports, venues</td><td>Free cloud lost-and-found platform for partners</td><td>Focus on hospitality and shipping items to owners; not campus-specific</td></tr>
+<tr><td>WhatsApp / Instagram groups (current practice)</td><td>Students</td><td>Free, familiar</td><td>Posts get buried; no matching; no ownership check; personal phone numbers exposed</td></tr>
+</table>
+<h3>5.3.5 What our solution does differently</h3>
+<ul>
+<li><b>Privacy-safe claims:</b> found-item details are hidden, so only the real owner can describe them.</li>
+<li><b>Formal decision table</b> for approving claims, with an extra admin check for high-value items.</li>
+<li><b>One-time handover code</b>, so items are only released to the approved claimant.</li>
+<li><b>Self-hosted and free</b>, so personal data stays under university control (KVKK) and there is no subscription.</li>
+<li><b>Campus-specific</b> categories and locations; matching tuned for typical campus items.</li>
+</ul>
+
+<!-- ============ 5.4 ============ -->
+<h2>5.4 Fact-Finding and Requirements Analysis</h2>
+<h3>5.4.1 Fact-finding techniques used</h3>
+<table>
+<tr><th>Technique</th><th>What we did</th><th>Evidence</th></tr>
+<tr><td>Survey</td><td>Anonymous 8-question Google Forms survey shared in the SWE307 Section 1 and Section 2 WhatsApp groups. <span class="todo">[Dates: __ to __ ; responses: __]</span></td><td>Appendix A: screenshot of the Google Forms summary page</td></tr>
+<tr><td>Document review</td><td>Reviewed the İstinye University website, published lost-property procedures of other Turkish universities, and KVKK Law No. 6698 (29 Nov 2026)</td><td>Findings below; sources in References</td></tr>
+</table>
+<h4>Survey results</h4>
+<p class="todo">[TO FILL from the Google Forms summary] Q1: __% lost an item in the last 12 months · Q2 top categories: __ · Q3 top locations: __ · Q4: __% got it back · Q5 most used search methods: __ · Q6: __% know where to report · Q7: __% would use an official website · Q8 top features: __</p>
+<h4>Document review findings</h4>
+<ul>
+<li>The İstinye University website has no lost-and-found page or published procedure (search on 29 Nov 2026).</li>
+<li>Other Turkish universities use paper-based procedures: TED University requires a lost-and-found notification form, Boğaziçi University's directive has security staff record found items in a handover report, and Koç University's library sends found items to the security directorate. None of these offers automatic matching or online claims.</li>
+<li>KVKK Law No. 6698, Article 5(1): personal data shall not be processed without the explicit consent of the data subject (unless an exception in Article 5(2) applies). Article 4 requires processing to be lawful, limited to its purpose and proportionate. Our system therefore asks for explicit consent and collects only name and e-mail.</li>
+</ul>
+<h3>5.4.2 Fishbone (cause-and-effect) diagram</h3>
+<p>The fishbone diagram groups the causes of the main problem ("lost items are rarely returned to their owners") into six categories. The causes come from the document review and the team's own experience, and are checked against the survey results.</p>
+<figure><img src="../diagrams/png/06-00-fishbone.png"><figcaption>Figure 1. Fishbone diagram</figcaption></figure>
+<h3>5.4.3 Functional requirements</h3>
+<table>
+<tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+<tr><td>FR1</td><td>The system shall let a user register with name, e-mail, password and explicit KVKK consent.</td><td>Must</td></tr>
+<tr><td>FR2</td><td>The system shall authenticate users and assign one role: student, staff or admin.</td><td>Must</td></tr>
+<tr><td>FR3</td><td>A user shall report a lost item with title, category, location, date, color, brand and description.</td><td>Must</td></tr>
+<tr><td>FR4</td><td>A user shall report a found item with the same fields.</td><td>Must</td></tr>
+<tr><td>FR5</td><td>The system shall automatically compare each new report with open reports of the opposite type and save matches with a score ≥ 50%.</td><td>Must</td></tr>
+<tr><td>FR6</td><td>The system shall notify the owner and the finder when a match is found.</td><td>Must</td></tr>
+<tr><td>FR7</td><td>Users shall browse and search items by text, category and location.</td><td>Must</td></tr>
+<tr><td>FR8</td><td>The system shall hide description, color and brand of found items from everyone except the reporter and staff.</td><td>Must</td></tr>
+<tr><td>FR9</td><td>A user shall claim a found item by describing it as proof of ownership.</td><td>Must</td></tr>
+<tr><td>FR10</td><td>Staff shall review claims; the system shall apply the claim decision table (Section 5.6.5).</td><td>Must</td></tr>
+<tr><td>FR11</td><td>For an approved claim, the system shall generate a one-time 6-digit handover code.</td><td>Must</td></tr>
+<tr><td>FR12</td><td>Staff shall close a case only after entering the correct handover code.</td><td>Must</td></tr>
+<tr><td>FR13</td><td>A reporter shall cancel an open report and dismiss wrong matches.</td><td>Should</td></tr>
+<tr><td>FR14</td><td>The admin shall mark found items unclaimed for 30 days as expired.</td><td>Should</td></tr>
+<tr><td>FR15</td><td>Staff shall view statistics (totals, return rate, items by category).</td><td>Could</td></tr>
+</table>
+<h3>5.4.4 Non-functional requirements</h3>
+<table>
+<tr><th>ID</th><th>Category</th><th>Requirement</th></tr>
+<tr><td>NFR1</td><td>Usability</td><td>A new user can report an item in under 1 minute without training.</td></tr>
+<tr><td>NFR2</td><td>Responsiveness</td><td>The interface works on phones (≥ 360 px wide) and desktop browsers.</td></tr>
+<tr><td>NFR3</td><td>Performance</td><td>API responses in under 500 ms for 1,000 stored items on a standard server.</td></tr>
+<tr><td>NFR4</td><td>Security</td><td>Passwords stored only as salted scrypt hashes; sessions expire after 12 hours.</td></tr>
+<tr><td>NFR5</td><td>Security</td><td>Role-based access: only staff/admin can decide claims and hand over items.</td></tr>
+<tr><td>NFR6</td><td>Security</td><td>All SQL is parameterised; all user text is HTML-escaped (prevents SQL injection and XSS).</td></tr>
+<tr><td>NFR7</td><td>Privacy (KVKK)</td><td>Explicit consent at registration; minimum data collected; found-item details hidden.</td></tr>
+<tr><td>NFR8</td><td>Reliability</td><td>Item status changes only through allowed transitions (state machine).</td></tr>
+<tr><td>NFR9</td><td>Maintainability</td><td>Layered code with automated tests that can be run with one command.</td></tr>
+<tr><td>NFR10</td><td>Portability</td><td>Runs anywhere Node.js 22+ is installed, with no database server.</td></tr>
+</table>
+
+<!-- ============ 5.5 ============ -->
+<h2>5.5 Software Process Model and Project Management</h2>
+<h3>5.5.1 Chosen process model: Incremental (iterative) model</h3>
+<p>We used an <b>incremental model</b> with three increments: (1) analysis and core reporting, (2) matching and claims, (3) decision table, handover, testing and documentation. Each increment went through analysis, design, implementation and testing.</p>
+<p><b>Reasons:</b> the deadline was fixed (5 weeks) and could not move, so a working version had to exist early; requirements for the claim process became clearer after the first increment; the team is part-time students, so small increments were easier to coordinate; and the course requires a full set of analysis and design documents, which a pure agile approach would not produce. A pure waterfall model was rejected because the software would only appear at the end, which was too risky for the deadline.</p>
+<h3>5.5.2 Work Breakdown Structure</h3>
+<figure><img src="../diagrams/png/05-01-wbs.png" style="max-height:190mm"><figcaption>Figure 2. Work Breakdown Structure</figcaption></figure>
+<h3>5.5.3 Effort estimation — Function Point Analysis (IFPUG)</h3>
+<p><b>Step 1 — Identify and classify functions.</b> Each function is classified as Low, Average or High complexity using the standard IFPUG weights (EI 3/4/6, EO 4/5/7, EQ 3/4/6, ILF 7/10/15, EIF 5/7/10).</p>
+<table class="small">
+<tr><th>Type</th><th>Function</th><th>Complexity</th><th class="num">Weight</th><th>Type</th><th>Function</th><th>Complexity</th><th class="num">Weight</th></tr>
+<tr><td>EI</td><td>Register user</td><td>Average</td><td class="num">4</td><td>EO</td><td>Match notification</td><td>Average</td><td class="num">5</td></tr>
+<tr><td>EI</td><td>Log in</td><td>Low</td><td class="num">3</td><td>EO</td><td>Claim decision + handover code</td><td>Average</td><td class="num">5</td></tr>
+<tr><td>EI</td><td>Log out</td><td>Low</td><td class="num">3</td><td>EO</td><td>Office statistics dashboard</td><td>High</td><td class="num">7</td></tr>
+<tr><td>EI</td><td>Report lost/found item</td><td>High</td><td class="num">6</td><td>EO</td><td>Match list with scores</td><td>Average</td><td class="num">5</td></tr>
+<tr><td>EI</td><td>Cancel report</td><td>Low</td><td class="num">3</td><td>EQ</td><td>Browse / search items</td><td>Average</td><td class="num">4</td></tr>
+<tr><td>EI</td><td>Dismiss match</td><td>Low</td><td class="num">3</td><td>EQ</td><td>View item details</td><td>Average</td><td class="num">4</td></tr>
+<tr><td>EI</td><td>Submit claim</td><td>Average</td><td class="num">4</td><td>EQ</td><td>View my claims</td><td>Low</td><td class="num">3</td></tr>
+<tr><td>EI</td><td>Decide claim (decision table)</td><td>High</td><td class="num">6</td><td>EQ</td><td>View notifications</td><td>Low</td><td class="num">3</td></tr>
+<tr><td>EI</td><td>Hand over item (code)</td><td>Average</td><td class="num">4</td><td>EQ</td><td>View pending claims queue</td><td>Average</td><td class="num">4</td></tr>
+<tr><td>EI</td><td>Mark notifications read</td><td>Low</td><td class="num">3</td><td>EQ</td><td>Get categories &amp; locations</td><td>Low</td><td class="num">3</td></tr>
+<tr><td>EI</td><td>Run 30-day expiry</td><td>Low</td><td class="num">3</td><td>ILF</td><td>Users / Sessions / Matches / Notifications</td><td>Low ×4</td><td class="num">7 each</td></tr>
+<tr><td></td><td></td><td></td><td></td><td>ILF</td><td>Items / Claims</td><td>Average ×2</td><td class="num">10 each</td></tr>
+</table>
+<p><b>Step 2 — Unadjusted Function Points (UFP).</b> There are no external interface files (EIF = 0).</p>
+<table>
+<tr><th>Type</th><th class="num">Low × weight</th><th class="num">Average × weight</th><th class="num">High × weight</th><th class="num">Total</th></tr>
+<tr><td>EI</td><td class="num">6 × 3 = 18</td><td class="num">3 × 4 = 12</td><td class="num">2 × 6 = 12</td><td class="num">42</td></tr>
+<tr><td>EO</td><td class="num">0 × 4 = 0</td><td class="num">3 × 5 = 15</td><td class="num">1 × 7 = 7</td><td class="num">22</td></tr>
+<tr><td>EQ</td><td class="num">3 × 3 = 9</td><td class="num">3 × 4 = 12</td><td class="num">0 × 6 = 0</td><td class="num">21</td></tr>
+<tr><td>ILF</td><td class="num">4 × 7 = 28</td><td class="num">2 × 10 = 20</td><td class="num">0 × 15 = 0</td><td class="num">48</td></tr>
+<tr><td>EIF</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr class="total"><td colspan="4">UFP = 42 + 22 + 21 + 48 + 0</td><td class="num">133</td></tr>
+</table>
+<p><b>Step 3 — Value Adjustment Factor.</b> Each of the 14 general system characteristics is rated 0 (no influence) to 5 (strong influence).</p>
+<table class="small">
+<tr><th>GSC</th><th class="num">Rating</th><th>GSC</th><th class="num">Rating</th></tr>
+<tr><td>1 Data communications</td><td class="num">3</td><td>8 Online update</td><td class="num">4</td></tr>
+<tr><td>2 Distributed data processing</td><td class="num">1</td><td>9 Complex processing</td><td class="num">3</td></tr>
+<tr><td>3 Performance</td><td class="num">2</td><td>10 Reusability</td><td class="num">2</td></tr>
+<tr><td>4 Heavily used configuration</td><td class="num">1</td><td>11 Installation ease</td><td class="num">3</td></tr>
+<tr><td>5 Transaction rate</td><td class="num">2</td><td>12 Operational ease</td><td class="num">3</td></tr>
+<tr><td>6 Online data entry</td><td class="num">5</td><td>13 Multiple sites</td><td class="num">1</td></tr>
+<tr><td>7 End-user efficiency</td><td class="num">4</td><td>14 Facilitate change</td><td class="num">3</td></tr>
+</table>
+<div class="formula">TDI = 3+1+2+1+2+5+4+4+3+2+3+3+1+3 = 37
+VAF = 0.65 + 0.01 × TDI = 0.65 + 0.01 × 37 = 1.02
+FP  = UFP × VAF = 133 × 1.02 = 135.66 function points</div>
+<h3>5.5.4 Effort estimation — Basic COCOMO (organic mode)</h3>
+<p>The project is small, the team is familiar with web development and the requirements are flexible, so the <b>organic</b> mode is used (a = 2.4, b = 1.05, c = 2.5, d = 0.38). Size is the measured number of non-blank lines of application code (without tests): 1,271 LOC.</p>
+<div class="formula">KLOC   = 1,271 / 1,000 = 1.271
+Effort = a × KLOC^b = 2.4 × 1.271^1.05 = 2.4 × 1.2863 = 3.09 person-months
+Time   = c × E^d    = 2.5 × 3.09^0.38 = 2.5 × 1.5347 = 3.84 months
+Staff  = E / Time   = 3.09 / 3.84 = 0.80 full-time persons
+Code per FP = 1,271 / 135.66 = 9.37 LOC per function point</div>
+<p><b>Comparison with actual effort.</b> 8 students worked about 60 hours each = 480 hours. With 152 working hours per person-month: 480 / 152 = <b>3.16 person-months</b>, very close to the COCOMO estimate of 3.09. The team (8 part-time students) finished in about 1.1 months instead of the 3.84 months that COCOMO gives for 0.8 full-time staff, because the work was split across more people. The low LOC per FP (9.37) is because JavaScript with Express is compact and because Node's built-in SQLite module removes a lot of database code.</p>
+<h3>5.5.5 PERT chart, Gantt chart and critical path</h3>
+<p>For each activity, three estimates in days were made: optimistic (o), most likely (m) and pessimistic (p). Expected time te = (o + 4m + p) / 6, variance = ((p − o) / 6)². Forward pass: ES = max(EF of predecessors), EF = ES + te. Backward pass: LF = min(LS of successors), LS = LF − te. Slack = LS − ES.</p>
+<table class="small">
+<tr><th>Task</th><th>Activity</th><th>Pred.</th><th class="num">o</th><th class="num">m</th><th class="num">p</th><th class="num">te</th><th class="num">Var</th><th class="num">ES</th><th class="num">EF</th><th class="num">LS</th><th class="num">LF</th><th class="num">Slack</th></tr>
+<tr class="crit"><td>A</td><td>Project planning &amp; team setup</td><td>—</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">2.00</td><td class="num">0.111</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">0.00</td></tr>
+<tr class="crit"><td>B</td><td>Fact-finding (survey, document review)</td><td>A</td><td class="num">3</td><td class="num">4</td><td class="num">7</td><td class="num">4.33</td><td class="num">0.444</td><td class="num">2.00</td><td class="num">6.33</td><td class="num">2.00</td><td class="num">6.33</td><td class="num">0.00</td></tr>
+<tr><td>C</td><td>Literature &amp; market review</td><td>A</td><td class="num">3</td><td class="num">5</td><td class="num">7</td><td class="num">5.00</td><td class="num">0.444</td><td class="num">2.00</td><td class="num">7.00</td><td class="num">5.33</td><td class="num">10.33</td><td class="num">3.33</td></tr>
+<tr class="crit"><td>D</td><td>Requirements analysis</td><td>B</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">3.00</td><td class="num">0.111</td><td class="num">6.33</td><td class="num">9.33</td><td class="num">6.33</td><td class="num">9.33</td><td class="num">0.00</td></tr>
+<tr class="crit"><td>E</td><td>Analysis models</td><td>D</td><td class="num">3</td><td class="num">4</td><td class="num">6</td><td class="num">4.17</td><td class="num">0.250</td><td class="num">9.33</td><td class="num">13.50</td><td class="num">9.33</td><td class="num">13.50</td><td class="num">0.00</td></tr>
+<tr><td>F</td><td>Architecture &amp; alternatives</td><td>C, D</td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">3.17</td><td class="num">0.250</td><td class="num">9.33</td><td class="num">12.50</td><td class="num">10.33</td><td class="num">13.50</td><td class="num">1.00</td></tr>
+<tr class="crit"><td>G</td><td>Software design (UML)</td><td>E, F</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">4.00</td><td class="num">0.111</td><td class="num">13.50</td><td class="num">17.50</td><td class="num">13.50</td><td class="num">17.50</td><td class="num">0.00</td></tr>
+<tr class="crit"><td>H</td><td>Database &amp; backend</td><td>G</td><td class="num">4</td><td class="num">6</td><td class="num">9</td><td class="num">6.17</td><td class="num">0.694</td><td class="num">17.50</td><td class="num">23.67</td><td class="num">17.50</td><td class="num">23.67</td><td class="num">0.00</td></tr>
+<tr><td>I</td><td>Frontend screens</td><td>G</td><td class="num">4</td><td class="num">5</td><td class="num">8</td><td class="num">5.33</td><td class="num">0.444</td><td class="num">17.50</td><td class="num">22.83</td><td class="num">18.33</td><td class="num">23.67</td><td class="num">0.83</td></tr>
+<tr><td>J</td><td>Feasibility &amp; value analysis</td><td>F</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">3.00</td><td class="num">0.111</td><td class="num">12.50</td><td class="num">15.50</td><td class="num">23.83</td><td class="num">26.83</td><td class="num">11.33</td></tr>
+<tr class="crit"><td>K</td><td>Testing</td><td>H, I</td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">3.17</td><td class="num">0.250</td><td class="num">23.67</td><td class="num">26.83</td><td class="num">23.67</td><td class="num">26.83</td><td class="num">0.00</td></tr>
+<tr class="crit"><td>L</td><td>Report, slides, video</td><td>J, K</td><td class="num">3</td><td class="num">4</td><td class="num">6</td><td class="num">4.17</td><td class="num">0.250</td><td class="num">26.83</td><td class="num">31.00</td><td class="num">26.83</td><td class="num">31.00</td><td class="num">0.00</td></tr>
+<tr class="crit"><td>M</td><td>Presentation</td><td>L</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1.00</td><td class="num">0.000</td><td class="num">31.00</td><td class="num">32.00</td><td class="num">31.00</td><td class="num">32.00</td><td class="num">0.00</td></tr>
+</table>
+<div class="formula">Example (task B): te = (3 + 4×4 + 7) / 6 = 26 / 6 = 4.33 days; variance = ((7 − 3) / 6)² = 0.444
+Critical path (slack = 0): A → B → D → E → G → H → K → L → M
+Expected project duration = 2.00 + 4.33 + 3.00 + 4.17 + 4.00 + 6.17 + 3.17 + 4.17 + 1.00 = 32.00 days
+Variance of critical path = 0.111+0.444+0.111+0.250+0.111+0.694+0.250+0.250+0 = 2.221 → standard deviation = √2.221 = 1.49 days
+Probability of finishing within 35 days: Z = (35 − 32) / 1.49 = 2.01 → about 97.8%</div>
+<div class="wide"><figure><img src="../diagrams/png/05-03-pert.png"><figcaption>Figure 3. PERT chart (activity-on-node); critical path in red</figcaption></figure></div>
+<div class="wide"><figure><img src="../diagrams/png/05-02-gantt.png"><figcaption>Figure 4. Gantt chart (2 November – 6 December 2026); red = critical path</figcaption></figure></div>
+
+<!-- ============ 5.6 ============ -->
+<h2>5.6 Analysis Models</h2>
+<h3>5.6.1 Use case diagram</h3>
+<figure><img src="../diagrams/png/06-01-use-case.png" style="max-height:190mm"><figcaption>Figure 5. Use case diagram</figcaption></figure>
+<h3>5.6.2 Detailed use case descriptions</h3>
+<table class="small">
+<tr><th style="width:18%">UC3</th><th>Report Lost Item</th></tr>
+<tr><td>Actor</td><td>Student (primary)</td></tr>
+<tr><td>Precondition</td><td>The student is logged in.</td></tr>
+<tr><td>Main flow</td><td>1. Student opens "Report lost". 2. Student enters title, category, location, date, color, brand and description. 3. Student submits. 4. System validates the data. 5. System saves the item with status OPEN. 6. System runs auto-matching (UC6, include). 7. System shows the item page with the number of matches.</td></tr>
+<tr><td>Alternative flows</td><td>4a. Invalid data → system shows the errors and the student corrects them. 6a. A match ≥ 50% is found → both items become MATCHED and both reporters are notified (UC7, extend).</td></tr>
+<tr><td>Postcondition</td><td>The lost item is stored and compared with all open found items.</td></tr>
+</table>
+<table class="small">
+<tr><th style="width:18%">UC9</th><th>Claim Found Item</th></tr>
+<tr><td>Actor</td><td>Student (owner)</td></tr>
+<tr><td>Precondition</td><td>Logged in; the found item is OPEN or MATCHED and was not reported by the same student.</td></tr>
+<tr><td>Main flow</td><td>1. Student opens the found item (details hidden). 2. Student writes a description of the hidden details (UC10, include) and optionally links their lost report. 3. Student submits. 4. System creates a pending claim and sets the item to CLAIM_PENDING. 5. System notifies the Security Office.</td></tr>
+<tr><td>Alternative flows</td><td>3a. Proof shorter than 15 characters → error. 4a. Item already has a pending claim → request rejected (409).</td></tr>
+<tr><td>Postcondition</td><td>A pending claim exists and staff can review it.</td></tr>
+</table>
+<table class="small">
+<tr><th style="width:18%">UC12</th><th>Review Claim (decision table)</th></tr>
+<tr><td>Actor</td><td>Security Office staff (primary); Admin (UC13, extend for high-value items)</td></tr>
+<tr><td>Precondition</td><td>A pending claim exists; staff is logged in.</td></tr>
+<tr><td>Main flow</td><td>1. Staff opens the office dashboard. 2. System shows the claimant's proof next to the hidden details. 3. Staff checks the student ID and compares the proof. 4. Staff ticks "ID checked" and/or "Proof matches" and applies the rules. 5. System applies the decision table and records the rule. 6. If APPROVE, system generates a 6-digit handover code and notifies the claimant.</td></tr>
+<tr><td>Alternative flows</td><td>5a. REJECT → claim rejected, item back to OPEN/MATCHED. 5b. NEED_ID → claim stays pending. 5c. High-value item decided by staff → NEED_ADMIN; an admin must approve (UC13).</td></tr>
+<tr><td>Postcondition</td><td>The claim is approved, rejected or still pending with a reason.</td></tr>
+</table>
+<table class="small">
+<tr><th style="width:18%">UC14</th><th>Hand Over Item</th></tr>
+<tr><td>Actor</td><td>Security Office staff</td></tr>
+<tr><td>Precondition</td><td>The claim is approved; the owner is at the office.</td></tr>
+<tr><td>Main flow</td><td>1. Owner shows the handover code. 2. Staff enters the code (UC15 Verify Handover Code, include). 3. System checks the code. 4. System sets the found item and linked lost item to RETURNED and the claim to returned. 5. System notifies the owner and the finder.</td></tr>
+<tr><td>Alternative flows</td><td>3a. Wrong code → error, nothing changes.</td></tr>
+<tr><td>Postcondition</td><td>The case is closed.</td></tr>
+</table>
+<p class="small">Other use cases (short): UC1 Register — user enters name, e-mail, password and accepts KVKK; UC2 Log in/out; UC4 Report Found Item — same flow as UC3 for found items; UC5 Browse &amp; Search; UC8 View/Dismiss Matches — owner marks a wrong match as "Not mine"; UC11 Cancel Report; UC16 View Statistics; UC17 Expire Unclaimed Items — admin (or a scheduled clock) marks found items older than 30 days as EXPIRED.</p>
+<h3>5.6.3 User stories</h3>
+<table class="small">
+<tr><th>ID</th><th>User story</th><th>Acceptance criteria</th></tr>
+<tr><td>US1</td><td>As a <b>student</b>, I want to report a lost item quickly, so that the university knows I am looking for it.</td><td>Form with 7 fields; saved in &lt; 1 min; validation errors shown.</td></tr>
+<tr><td>US2</td><td>As a <b>student</b>, I want to be notified when a similar item is found, so that I do not have to check every day.</td><td>Notification appears when a match score ≥ 50%.</td></tr>
+<tr><td>US3</td><td>As a <b>finder</b>, I want to report a found item, so that the owner can find it.</td><td>Found item saved; details hidden from the public.</td></tr>
+<tr><td>US4</td><td>As a <b>student</b>, I want to search found items by category and location, so that I can look for my item myself.</td><td>Text, category and location filters work together.</td></tr>
+<tr><td>US5</td><td>As an <b>owner</b>, I want to claim a found item by describing it, so that I can prove it is mine.</td><td>Claim needs ≥ 15 characters of proof; only one active claim per item.</td></tr>
+<tr><td>US6</td><td>As a <b>security officer</b>, I want to see the claimant's proof next to the hidden details, so that I can decide fairly.</td><td>Both shown side by side on the dashboard.</td></tr>
+<tr><td>US7</td><td>As a <b>security officer</b>, I want the system to apply fixed rules, so that every claim is treated the same way.</td><td>Decision table result and rule ID are stored.</td></tr>
+<tr><td>US8</td><td>As an <b>admin</b>, I want to approve high-value items myself, so that expensive items are protected.</td><td>Staff decision on a high-value item returns NEED_ADMIN.</td></tr>
+<tr><td>US9</td><td>As a <b>security officer</b>, I want to enter a one-time code at handover, so that the item goes only to the approved person.</td><td>Wrong code rejected; correct code closes the case.</td></tr>
+<tr><td>US10</td><td>As an <b>admin</b>, I want unclaimed items to expire after 30 days, so that the storage shelf does not fill up.</td><td>Found items older than 30 days become EXPIRED.</td></tr>
+</table>
+<h3>5.6.4 Activity diagrams</h3>
+<figure><img src="../diagrams/png/06-02-activity-report-match.png" style="max-height:200mm"><figcaption>Figure 6. Activity diagram 1 — report an item and auto-match</figcaption></figure>
+<figure><img src="../diagrams/png/06-03-activity-claim-handover.png" style="max-height:230mm"><figcaption>Figure 7. Activity diagram 2 — claim, review and handover (swimlanes)</figcaption></figure>
+<h3>5.6.5 Data Flow Diagrams</h3>
+<figure><img src="../diagrams/png/06-04-dfd-context.png"><figcaption>Figure 8. DFD context diagram</figcaption></figure>
+<figure><img src="../diagrams/png/06-05-dfd-level0.png" style="max-height:220mm"><figcaption>Figure 9. DFD Level 0 (processes 1.0–7.0, data stores D1–D6)</figcaption></figure>
+<div class="wide"><figure><img src="../diagrams/png/06-06-dfd-level1-claims.png"><figcaption>Figure 10. DFD Level 1 — decomposition of process 4.0 Manage Claims</figcaption></figure></div>
+<h3>5.6.6 Decision table: claim approval (with rule reduction)</h3>
+<p>Conditions: <b>C1</b> student ID checked; <b>C2</b> proof matches hidden details; <b>C3</b> high-value item (Electronics, Wallet / Cards, ID Card, Jewelry); <b>C4</b> decided by an admin. Actions: <b>A1</b> APPROVE, <b>A2</b> REJECT, <b>A3</b> NEED_ID (keep pending), <b>A4</b> NEED_ADMIN (keep pending). Four conditions give 2⁴ = 16 rules.</p>
+<table class="small">
+<tr><th>Rule</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th></tr>
+<tr><td>C1 ID checked</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>N</td><td>N</td><td>N</td><td>N</td><td>N</td><td>N</td><td>N</td><td>N</td></tr>
+<tr><td>C2 Proof matches</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>N</td><td>N</td><td>N</td><td>N</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>N</td><td>N</td><td>N</td><td>N</td></tr>
+<tr><td>C3 High value</td><td>Y</td><td>Y</td><td>N</td><td>N</td><td>Y</td><td>Y</td><td>N</td><td>N</td><td>Y</td><td>Y</td><td>N</td><td>N</td><td>Y</td><td>Y</td><td>N</td><td>N</td></tr>
+<tr><td>C4 By admin</td><td>Y</td><td>N</td><td>Y</td><td>N</td><td>Y</td><td>N</td><td>Y</td><td>N</td><td>Y</td><td>N</td><td>Y</td><td>N</td><td>Y</td><td>N</td><td>Y</td><td>N</td></tr>
+<tr><td>A1 APPROVE</td><td>X</td><td></td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>A2 REJECT</td><td></td><td></td><td></td><td></td><td>X</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+<tr><td>A3 NEED_ID</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>X</td><td>X</td><td>X</td><td>X</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>A4 NEED_ADMIN</td><td></td><td>X</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p><b>Rule reduction.</b> (a) Rules 5–8 and 13–16 all lead to REJECT: whenever C2 = N the other conditions do not matter → one rule "C2 = N → REJECT" (8 rules → 1). (b) Rules 9–12 all lead to NEED_ID: when C1 = N and C2 = Y, C3 and C4 do not matter (4 → 1). (c) Rules 3 and 4 both APPROVE: for a normal item C4 does not matter (2 → 1). Rules 1 and 2 stay separate. <b>16 rules are reduced to 5:</b></p>
+<table class="small">
+<tr><th>Rule</th><th>C1 ID</th><th>C2 Proof</th><th>C3 High value</th><th>C4 Admin</th><th>Action</th><th>Merged from</th></tr>
+<tr><td>R1</td><td>–</td><td>N</td><td>–</td><td>–</td><td>REJECT</td><td>5–8, 13–16</td></tr>
+<tr><td>R2</td><td>N</td><td>Y</td><td>–</td><td>–</td><td>NEED_ID</td><td>9–12</td></tr>
+<tr><td>R3</td><td>Y</td><td>Y</td><td>N</td><td>–</td><td>APPROVE</td><td>3, 4</td></tr>
+<tr><td>R4</td><td>Y</td><td>Y</td><td>Y</td><td>N</td><td>NEED_ADMIN</td><td>2</td></tr>
+<tr><td>R5</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>APPROVE</td><td>1</td></tr>
+</table>
+<p>The reduced table is implemented exactly in <code>src/services/claimDecision.js</code> and tested by TC-01 to TC-06.</p>
+
+<!-- ============ 5.7 ============ -->
+<h2>5.7 Software Design</h2>
+<h3>5.7.1 UML class diagram</h3>
+<div class="wide"><figure><img src="../diagrams/png/07-01-class.png"><figcaption>Figure 11. Class diagram (domain entities, business layer and repositories)</figcaption></figure></div>
+<h3>5.7.2 UML sequence diagrams</h3>
+<figure><img src="../diagrams/png/07-02-sequence-report-match.png" style="max-height:200mm"><figcaption>Figure 12. Sequence diagram 1 — report a lost item and auto-match</figcaption></figure>
+<figure><img src="../diagrams/png/07-03-sequence-claim-handover.png" style="max-height:220mm"><figcaption>Figure 13. Sequence diagram 2 — claim, decision table and handover</figcaption></figure>
+<h3>5.7.3 UML state machine diagrams</h3>
+<figure><img src="../diagrams/png/07-04-state-item.png"><figcaption>Figure 14. State machine — Item (implemented in itemStateMachine.js)</figcaption></figure>
+<figure><img src="../diagrams/png/07-05-state-claim.png" style="max-height:110mm"><figcaption>Figure 15. State machine — Claim</figcaption></figure>
+<h3>5.7.4 UML component and deployment diagrams</h3>
+<figure><img src="../diagrams/png/07-06-component.png" style="max-height:170mm"><figcaption>Figure 16. Component diagram</figcaption></figure>
+<figure><img src="../diagrams/png/07-07-deployment.png" style="max-height:150mm"><figcaption>Figure 17. Deployment diagram (planned production setup; the demo runs on a laptop)</figcaption></figure>
+<h3>5.7.5 Design patterns used</h3>
+<table>
+<tr><th>Pattern</th><th>Where</th><th>Reason</th></tr>
+<tr><td><b>Strategy</b></td><td><code>matchingService.js</code>: <code>MatchingService</code> uses a replaceable <code>WeightedScoreStrategy</code> (or <code>CategoryLocationStrategy</code>)</td><td>The matching algorithm is the part most likely to change (e.g. adding photo matching later). A new strategy can be added without changing the service or the API. Test TC-10 swaps the strategy at runtime.</td></tr>
+<tr><td><b>Observer</b></td><td><code>notificationService.js</code>: <code>EventBus</code> publishes events (match.found, claim.submitted, claim.decided, item.returned); a subscriber creates notifications</td><td>The business logic does not need to know how users are notified. E-mail or SMS can be added as new subscribers without touching the claim or matching code.</td></tr>
+<tr><td><b>Repository</b></td><td><code>repositories/index.js</code>: one repository class per table</td><td>All SQL is in one place, so the business layer is independent of the database. SQLite can be replaced by PostgreSQL by changing only this layer.</td></tr>
+<tr><td><b>State</b> (table-driven)</td><td><code>itemStateMachine.js</code>: allowed transitions between item statuses</td><td>Prevents invalid changes such as RETURNED → OPEN; matches the state machine diagram exactly.</td></tr>
+<tr><td><b>Facade</b></td><td><code>lostFoundService.js</code>: <code>LostFoundService</code></td><td>Gives the API layer one simple entry point for all use cases and hides the coordination of repositories, matching, decision table and events.</td></tr>
+</table>
+
+<!-- ============ 5.8 ============ -->
+<h2>5.8 Technical Architecture</h2>
+<h3>5.8.1 Overall architecture</h3>
+<p>The system uses a <b>three-tier layered architecture</b>. The presentation tier is a single-page web application that runs in the browser. The application tier is a Node.js/Express server split into an API layer, a business layer and a data access layer; each layer only calls the layer below it. The data tier is an SQLite database file. The client and server communicate with JSON over HTTPS using a bearer token.</p>
+<figure><img src="../diagrams/png/08-01-architecture.png" style="max-height:150mm"><figcaption>Figure 18. Architecture diagram</figcaption></figure>
+<h3>5.8.2 Technology stack</h3>
+<table>
+<tr><th>Layer</th><th>Technology</th><th>Reason for the choice</th></tr>
+<tr><td>Frontend</td><td>HTML5, CSS3, vanilla JavaScript (single-page app, hash routing)</td><td>No build step and no framework to learn; fast to load on phones; everyone in the team can read it.</td></tr>
+<tr><td>Backend runtime</td><td>Node.js 22+</td><td>Same language (JavaScript) on client and server; large ecosystem; free.</td></tr>
+<tr><td>Web framework</td><td>Express 4</td><td>The most widely used, minimal Node.js web framework; simple routing and middleware for auth and errors.</td></tr>
+<tr><td>Database</td><td>SQLite via Node's built-in <code>node:sqlite</code> module</td><td>No database server to install; a single file is easy to back up; enough for one campus. Relational schema with foreign keys and constraints.</td></tr>
+<tr><td>Security</td><td>Node <code>crypto</code> (scrypt, random tokens)</td><td>Built-in and well tested; no extra packages; scrypt is a recommended password-hashing function.</td></tr>
+<tr><td>Testing</td><td>Node's built-in test runner (<code>node:test</code>)</td><td>No extra dependency; unit and API tests run with <code>npm test</code>.</td></tr>
+<tr><td>Diagrams</td><td>PlantUML, Graphviz</td><td>Diagrams are text files kept in Git with the code.</td></tr>
+<tr><td>Version control</td><td>Git + GitHub</td><td>Shared repository and history for the team; required repository link.</td></tr>
+</table>
+<h3>5.8.3 Data model / database design</h3>
+<figure><img src="../diagrams/png/08-02-er-diagram.png" style="max-height:150mm"><figcaption>Figure 19. Entity–relationship diagram</figcaption></figure>
+<p>Six tables: <b>users</b> (role is checked with a CHECK constraint), <b>sessions</b> (token with expiry), <b>items</b> (lost and found items in one table with a <code>type</code> column, since both have the same fields), <b>matches</b> (pair of lost and found item with score; UNIQUE on the pair prevents duplicates), <b>claims</b> (proof, decision flags, decision reason and handover code) and <b>notifications</b>. Indexes exist on <code>items(type, status)</code>, <code>claims(status)</code> and <code>notifications(user_id, is_read)</code> for the most frequent queries. The schema is in 3rd normal form: each non-key column depends only on its table's key.</p>
+<h3>5.8.4 API / interface design (REST, JSON)</h3>
+<table class="small">
+<tr><th>Method</th><th>Endpoint</th><th>Access</th><th>Purpose</th></tr>
+<tr><td>POST</td><td>/api/auth/register</td><td>public</td><td>Create student account (requires kvkkConsent)</td></tr>
+<tr><td>POST</td><td>/api/auth/login · /api/auth/logout</td><td>public · user</td><td>Get / delete a session token</td></tr>
+<tr><td>GET</td><td>/api/me · /api/meta</td><td>user · public</td><td>Current user · categories and locations</td></tr>
+<tr><td>GET</td><td>/api/items?type=&amp;category=&amp;location=&amp;q=&amp;mine=</td><td>user</td><td>List / search items (found details hidden)</td></tr>
+<tr><td>POST</td><td>/api/items</td><td>user</td><td>Report item; returns item + matchCount (201)</td></tr>
+<tr><td>GET</td><td>/api/items/:id</td><td>user</td><td>Item details, matches and claims (if allowed)</td></tr>
+<tr><td>POST</td><td>/api/items/:id/cancel</td><td>reporter, staff</td><td>Cancel report</td></tr>
+<tr><td>POST</td><td>/api/matches/:id/dismiss</td><td>owner, staff</td><td>Dismiss wrong match</td></tr>
+<tr><td>GET / POST</td><td>/api/claims</td><td>user</td><td>List own claims (staff: all) / submit claim</td></tr>
+<tr><td>POST</td><td>/api/claims/:id/decide</td><td>staff, admin</td><td>Apply decision table {idChecked, proofMatches}</td></tr>
+<tr><td>POST</td><td>/api/claims/:id/handover</td><td>staff, admin</td><td>Close case with {code}</td></tr>
+<tr><td>GET / POST</td><td>/api/notifications · /api/notifications/read</td><td>user</td><td>List / mark read</td></tr>
+<tr><td>GET</td><td>/api/stats</td><td>staff, admin</td><td>Dashboard statistics</td></tr>
+<tr><td>POST</td><td>/api/admin/expire</td><td>admin</td><td>Expire found items older than 30 days</td></tr>
+</table>
+<p>Errors return JSON <code>{"error": "message"}</code> with status 400 (validation), 401 (not logged in), 403 (wrong role), 404 (not found) or 409 (invalid state change).</p>
+<h3>5.8.5 Security and data privacy (KVKK)</h3>
+<ul>
+<li><b>Authentication:</b> passwords are hashed with scrypt and a random 16-byte salt; tokens are 32 random bytes and expire after 12 hours; logout deletes the token.</li>
+<li><b>Authorisation:</b> role-based middleware; only staff/admin can decide claims and hand over items; only admins can approve high-value claims and run expiry.</li>
+<li><b>Input validation:</b> lengths, categories, locations and dates are checked on the server; request bodies are limited to 50 KB.</li>
+<li><b>Injection and XSS:</b> all SQL uses parameters; all user text is HTML-escaped before display.</li>
+<li><b>HTTP headers:</b> <code>X-Content-Type-Options</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>; production runs behind HTTPS (deployment diagram).</li>
+<li><b>Ownership protection:</b> found-item details are hidden; claims require proof, the decision table and a one-time code.</li>
+<li><b>KVKK (Law No. 6698):</b> explicit consent is required at registration (Art. 5(1)); only name, e-mail and role are stored (data minimisation, Art. 4); no phone numbers are shown publicly; data is used only to return items (purpose limitation); a privacy notice must be approved by the university's data protection officer before going live.</li>
+</ul>
+
+<!-- ============ 5.9 ============ -->
+<h2>5.9 Alternative Approaches</h2>
+<table class="small">
+<tr><th>Alternative</th><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td><b>A1 Custom responsive web app</b> (Node.js + Express + SQLite) — chosen</td><td>Works on every phone and PC with no install; free; full control of matching and verification; data stays at the university (KVKK); fast to build with team skills</td><td>No push notifications to the phone; the university must host and maintain it</td></tr>
+<tr><td><b>A2 Native mobile app</b> (Flutter + Firebase)</td><td>Push notifications; camera for photos; app-store presence</td><td>Users must install it; two platforms to test; Firebase stores data on foreign servers; more time than we had</td></tr>
+<tr><td><b>A3 Commercial SaaS</b> (e.g. Crowdfind, iLost for Business)</td><td>Ready immediately; vendor maintains it</td><td>Yearly subscription; data stored by a foreign vendor; little customisation (no decision table, campus locations, Turkish rules)</td></tr>
+<tr><td><b>A4 Low-tech</b> (Google Form + shared spreadsheet + WhatsApp group)</td><td>Free; ready in one hour; familiar</td><td>No matching or notifications; no ownership check; personal data visible to everyone; does not scale</td></tr>
+</table>
+<h3>Weighted decision matrix</h3>
+<p>Scores from 1 (poor) to 5 (excellent). Weighted score = Σ (weight × score) / 100.</p>
+<table>
+<tr><th>Criterion</th><th class="num">Weight</th><th class="num">A1 Web app</th><th class="num">A2 Mobile app</th><th class="num">A3 SaaS</th><th class="num">A4 Low-tech</th></tr>
+<tr><td>Development cost</td><td class="num">20</td><td class="num">4</td><td class="num">2</td><td class="num">2</td><td class="num">5</td></tr>
+<tr><td>Delivery time (by 6 Dec)</td><td class="num">20</td><td class="num">4</td><td class="num">2</td><td class="num">5</td><td class="num">5</td></tr>
+<tr><td>Matching &amp; verification features</td><td class="num">20</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">1</td></tr>
+<tr><td>Privacy / KVKK control</td><td class="num">15</td><td class="num">5</td><td class="num">3</td><td class="num">2</td><td class="num">2</td></tr>
+<tr><td>Ease of access (no install)</td><td class="num">15</td><td class="num">5</td><td class="num">3</td><td class="num">4</td><td class="num">3</td></tr>
+<tr><td>Maintainability / customisation</td><td class="num">10</td><td class="num">4</td><td class="num">3</td><td class="num">2</td><td class="num">2</td></tr>
+<tr class="total"><td>Weighted total (out of 500)</td><td class="num">100</td><td class="num">450</td><td class="num">300</td><td class="num">330</td><td class="num">315</td></tr>
+<tr class="total"><td>Weighted score (out of 5)</td><td></td><td class="num">4.50</td><td class="num">3.00</td><td class="num">3.30</td><td class="num">3.15</td></tr>
+</table>
+<div class="formula">A1 = (20×4 + 20×4 + 20×5 + 15×5 + 15×5 + 10×4) / 100 = (80+80+100+75+75+40) / 100 = 450 / 100 = 4.50
+A2 = (40+40+100+45+45+30) / 100 = 3.00     A3 = (40+100+80+30+60+20) / 100 = 3.30     A4 = (100+100+20+30+45+20) / 100 = 3.15</div>
+<p><b>Final choice: A1, the custom responsive web app (4.50 / 5).</b> It is the only option that scores well on both features and privacy while still being cheap and possible to finish before the deadline. The low-tech option is cheap and fast but fails the core goals (matching and ownership checks). The SaaS option is fast but expensive and keeps student data abroad. The mobile app has the same features but costs more time and requires installation.</p>
+
+<!-- ============ 5.10 ============ -->
+<h2>5.10 Feasibility Analysis</h2>
+<table>
+<tr><th style="width:18%">Type</th><th>Assessment</th><th style="width:12%">Result</th></tr>
+<tr><td><b>Operational</b></td><td>Students already use phones and web forms daily; reporting takes under a minute. Security staff currently handle items manually and the dashboard replaces the paper logbook. The survey checks whether students would use an official website <span class="todo">[Q7 result: __%]</span>. Training for staff takes about one hour.</td><td>Feasible</td></tr>
+<tr><td><b>Technical</b></td><td>The system uses mature, free technologies (Node.js, Express, SQLite) that the team knows. The working prototype passes all 17 tests. One small server is enough for one campus; SQLite handles this load easily.</td><td>Feasible</td></tr>
+<tr><td><b>Legal</b></td><td>Personal data is processed under KVKK Law No. 6698: explicit consent at registration (Art. 5), data minimisation and purpose limitation (Art. 4), no public phone numbers. Before going live, the university's data protection officer must approve the privacy notice. All used libraries are open source (Express: MIT licence).</td><td>Feasible with privacy notice</td></tr>
+<tr><td><b>Schedule</b></td><td>PERT gives an expected duration of 32.00 days (σ = 1.49 days) against a 35-day window (2 Nov – 6 Dec), so the probability of finishing on time is about 97.8%. The working app was finished before the deadline.</td><td>Feasible</td></tr>
+<tr><td><b>Economic</b></td><td>One-time cost 126,000 TL and operating cost 37,200 TL per year; NPV = 204,008 TL (&gt; 0), ROI = 185.1%, payback = 10.4 months (Section 5.11).</td><td>Feasible</td></tr>
+</table>
+
+<!-- ============ 5.11 ============ -->
+<h2>5.11 Value and Benefit Analysis</h2>
+<h3>5.11.1 Assumptions</h3>
+<table class="small">
+<tr><th>#</th><th>Assumption</th><th>Value</th></tr>
+<tr><td>1</td><td>Developer labour rate (junior developer, Turkey)</td><td>250 TL / hour</td></tr>
+<tr><td>2</td><td>Development effort</td><td>8 students × 60 hours = 480 hours</td></tr>
+<tr><td>3</td><td>Lost items reported per year on campus</td><td>600 (≈ 50 per month)</td></tr>
+<tr><td>4</td><td>Return rate today / with the system</td><td>25% / 60%</td></tr>
+<tr><td>5</td><td>Average value of a returned item (conservative)</td><td>800 TL</td></tr>
+<tr><td>6</td><td>Security staff time saved</td><td>1 hour per working day, 250 days, 250 TL / hour</td></tr>
+<tr><td>7</td><td>Student search time saved per lost item</td><td>1 hour, valued at 50 TL / hour</td></tr>
+<tr><td>8</td><td>Adoption (share of full benefit)</td><td>Year 1: 70%, Year 2: 90%, Year 3: 100%</td></tr>
+<tr><td>9</td><td>Discount rate (high inflation environment)</td><td>30% per year</td></tr>
+<tr><td>10</td><td>Time horizon</td><td>3 years</td></tr>
+</table>
+<h3>5.11.2 Development and operating costs</h3>
+<table>
+<tr><th>Cost item</th><th>Calculation</th><th class="num">TL</th></tr>
+<tr><td colspan="3"><b>One-time (Year 0)</b></td></tr>
+<tr><td>Development</td><td>480 h × 250 TL</td><td class="num">120,000</td></tr>
+<tr><td>Domain name + SSL certificate</td><td>estimate</td><td class="num">1,000</td></tr>
+<tr><td>Staff training</td><td>estimate</td><td class="num">5,000</td></tr>
+<tr class="total"><td>Total one-time cost</td><td></td><td class="num">126,000</td></tr>
+<tr><td colspan="3"><b>Operating (per year)</b></td></tr>
+<tr><td>Cloud server (VPS) hosting</td><td>12 months × 600 TL</td><td class="num">7,200</td></tr>
+<tr><td>Maintenance and support</td><td>10 h/month × 12 × 250 TL</td><td class="num">30,000</td></tr>
+<tr class="total"><td>Total operating cost per year</td><td></td><td class="num">37,200</td></tr>
+</table>
+<h3>5.11.3 Tangible and intangible benefits</h3>
+<table>
+<tr><th>Tangible benefit (per year, full adoption)</th><th>Calculation</th><th class="num">TL</th></tr>
+<tr><td>Value of extra items returned to owners</td><td>600 × (0.60 − 0.25) = 210 items × 800 TL</td><td class="num">168,000</td></tr>
+<tr><td>Security staff time saved</td><td>1 h × 250 days × 250 TL</td><td class="num">62,500</td></tr>
+<tr><td>Student time saved</td><td>600 items × 1 h × 50 TL</td><td class="num">30,000</td></tr>
+<tr class="total"><td>Total annual benefit</td><td></td><td class="num">260,500</td></tr>
+</table>
+<p><b>Intangible benefits:</b> less stress for students who lose important items; higher trust in campus security; better protection of personal data than public WhatsApp posts; fewer disputes thanks to a fair, rule-based decision; a better campus image; data (statistics by category and location) that helps the university decide where to put lost-property points or warning signs.</p>
+<h3>5.11.4 Cost–benefit table, NPV, ROI and payback</h3>
+<table>
+<tr><th class="num">Year</th><th class="num">Benefit</th><th class="num">Cost</th><th class="num">Net cash flow</th><th class="num">Discount factor 1/(1.30)^t</th><th class="num">Present value</th><th class="num">Cumulative net</th></tr>
+<tr><td class="num">0</td><td class="num">0</td><td class="num">126,000</td><td class="num">−126,000</td><td class="num">1.0000</td><td class="num">−126,000</td><td class="num">−126,000</td></tr>
+<tr><td class="num">1</td><td class="num">182,350</td><td class="num">37,200</td><td class="num">145,150</td><td class="num">0.7692</td><td class="num">111,654</td><td class="num">19,150</td></tr>
+<tr><td class="num">2</td><td class="num">234,450</td><td class="num">37,200</td><td class="num">197,250</td><td class="num">0.5917</td><td class="num">116,716</td><td class="num">216,400</td></tr>
+<tr><td class="num">3</td><td class="num">260,500</td><td class="num">37,200</td><td class="num">223,300</td><td class="num">0.4552</td><td class="num">101,639</td><td class="num">439,700</td></tr>
+<tr class="total"><td>Total</td><td class="num">677,300</td><td class="num">237,600</td><td class="num">439,700</td><td></td><td class="num">NPV = 204,008</td><td></td></tr>
+</table>
+<div class="formula">Benefits: Year 1 = 260,500 × 0.70 = 182,350; Year 2 = 260,500 × 0.90 = 234,450; Year 3 = 260,500 × 1.00 = 260,500
+
+NPV = Σ Net_t / (1 + r)^t
+    = −126,000 + 145,150/1.30 + 197,250/1.30² + 223,300/1.30³
+    = −126,000 + 145,150/1.30 + 197,250/1.69 + 223,300/2.197
+    = −126,000 + 111,654 + 116,716 + 101,639
+    = 204,008 TL   (> 0 → the investment creates value)
+
+ROI = (Total benefits − Total costs) / Total costs × 100
+    = (677,300 − 237,600) / 237,600 × 100 = 439,700 / 237,600 × 100 = 185.1%
+
+Payback: cumulative net is −126,000 after Year 0 and +19,150 after Year 1, so payback falls in Year 1:
+Payback = 0 + 126,000 / 145,150 = 0.87 years = 0.87 × 12 = 10.4 months</div>
+<p><b>Sensitivity.</b> If the value of returned items is ignored completely (only staff and student time: 92,500 TL/year), Year 1–3 net cash flows become 27,550, 46,050 and 55,300 TL, and NPV = −126,000 + 21,192 + 27,249 + 25,171 = −52,388 TL. The project is therefore justified mainly by the items returned to their owners, which is the purpose of the system.</p>
+<h3>5.11.5 What value the system creates, and for whom</h3>
+<table>
+<tr><th>Who</th><th>Value</th></tr>
+<tr><td>Students and staff who lose items</td><td>More items returned (about 210 extra per year), less time searching, a safe and fair claim process</td></tr>
+<tr><td>Finders</td><td>A clear place to report items and feedback when the item is returned</td></tr>
+<tr><td>Security Office</td><td>About 250 hours per year saved; searchable records instead of a paper logbook; clear rules for difficult cases</td></tr>
+<tr><td>University management</td><td>Better student satisfaction and campus image; KVKK-compliant process; statistics for planning</td></tr>
+</table>
+
+<!-- ============ 5.12 ============ -->
+<h2>5.12 Implementation and Testing</h2>
+<h3>5.12.1 Screenshots of the working application</h3>
+<div class="shots">
+  <figure><img src="screenshots/01-login.jpg"><figcaption>S1. Login / register with demo accounts</figcaption></figure>
+  <figure><img src="screenshots/02-home.jpg"><figcaption>S2. Student home: 91% match notification</figcaption></figure>
+  <figure><img src="screenshots/03-report-lost.jpg"><figcaption>S3. Report a lost item</figcaption></figure>
+  <figure><img src="screenshots/04-browse.jpg"><figcaption>S4. Browse and search found items</figcaption></figure>
+  <figure><img src="screenshots/05-claim.jpg"><figcaption>S5. Found item with hidden details and claim form</figcaption></figure>
+  <figure><img src="screenshots/06-office.jpg"><figcaption>S6. Security Office: proof next to hidden details</figcaption></figure>
+  <figure><img src="screenshots/07-decision-r4.jpg"><figcaption>S7. Decision table result R4 → NEED_ADMIN (high value)</figcaption></figure>
+  <figure><img src="screenshots/08-approved-code.jpg"><figcaption>S8. Approved claim with one-time handover code</figcaption></figure>
+  <figure><img src="screenshots/09-returned.jpg"><figcaption>S9. Item returned, case closed</figcaption></figure>
+</div>
+<h3>5.12.2 Test cases and results</h3>
+<p>All tests are automated (<code>tests/unit.test.js</code>, <code>tests/api.test.js</code>) and run with <code>npm test</code>. The API tests start the real server with an in-memory database. Result on 29 Nov 2026: <b>17 passed, 0 failed</b>.</p>
+<table class="small">
+<tr><th>ID</th><th>Test case</th><th>Input</th><th>Expected result</th><th>Result</th></tr>
+<tr><td>TC-01</td><td>Decision table R1</td><td>proof does not match</td><td>REJECT</td><td>Pass</td></tr>
+<tr><td>TC-02</td><td>Decision table R2</td><td>proof matches, no ID</td><td>NEED_ID</td><td>Pass</td></tr>
+<tr><td>TC-03</td><td>Decision table R3</td><td>normal item, ID + proof</td><td>APPROVE</td><td>Pass</td></tr>
+<tr><td>TC-04</td><td>Decision table R4</td><td>high-value item, staff</td><td>NEED_ADMIN</td><td>Pass</td></tr>
+<tr><td>TC-05</td><td>Decision table R5</td><td>high-value item, admin</td><td>APPROVE</td><td>Pass</td></tr>
+<tr><td>TC-06</td><td>Decision table completeness</td><td>all 16 combinations</td><td>every combination has an action</td><td>Pass</td></tr>
+<tr><td>TC-07</td><td>State machine</td><td>OPEN→MATCHED, RETURNED→OPEN</td><td>first allowed, second blocked</td><td>Pass</td></tr>
+<tr><td>TC-08</td><td>Matching score</td><td>same item vs different item</td><td>≥ 80 vs &lt; 20</td><td>Pass</td></tr>
+<tr><td>TC-09</td><td>Matching threshold</td><td>2 candidates</td><td>only the one ≥ 50 returned</td><td>Pass</td></tr>
+<tr><td>TC-10</td><td>Strategy swap</td><td>CategoryLocationStrategy</td><td>score 100</td><td>Pass</td></tr>
+<tr><td>TC-11</td><td>Wrong password</td><td>wrong password</td><td>401</td><td>Pass</td></tr>
+<tr><td>TC-12</td><td>Login required</td><td>GET /api/items without token</td><td>401</td><td>Pass</td></tr>
+<tr><td>TC-13</td><td>KVKK consent</td><td>register without consent / with consent</td><td>400 / 201</td><td>Pass</td></tr>
+<tr><td>TC-14</td><td>Input validation</td><td>invalid title, category, date</td><td>400</td><td>Pass</td></tr>
+<tr><td>TC-15</td><td>Role check</td><td>student calls stats / decide</td><td>403</td><td>Pass</td></tr>
+<tr><td>TC-16</td><td>Full flow</td><td>report → match → claim → R4 → R5 → wrong code → right code</td><td>match 1, details hidden, double claim 409, NEED_ADMIN, APPROVE, 400, RETURNED</td><td>Pass</td></tr>
+<tr><td>TC-17</td><td>Rejected claim</td><td>proof does not match</td><td>REJECT, item back to OPEN</td><td>Pass</td></tr>
+</table>
+<h3>5.12.3 Source code and how to run</h3>
+<p>Repository: <a href="https://github.com/yousifaslan/find-it-on-campus">https://github.com/yousifaslan/find-it-on-campus</a></p>
+<div class="formula">Requirements: Node.js 22.13 or newer
+git clone https://github.com/yousifaslan/find-it-on-campus.git
+cd find-it-on-campus
+npm install
+npm start            → open http://localhost:3000
+npm test             → runs the 17 automated tests
+npm run reset        → deletes the database (demo data is recreated on next start)
+
+Demo accounts (password demo1234): ayse@campus.edu, mehmet@campus.edu (students),
+security@campus.edu (staff), admin@campus.edu (admin)</div>
+
+<!-- ============ 5.13 ============ -->
+<h2>5.13 Team Roles and Contribution Matrix</h2>
+<table class="small">
+<tr><th>Student name</th><th>Student ID</th><th>Section</th><th>Role(s)</th><th>Report sections written</th><th>Diagrams produced</th><th>Code / modules developed</th><th>Other contributions</th></tr>
+<tr><td>Yousif Aslan</td><td>2309115995</td><td>1</td><td>Project Manager, Lead Developer</td><td>5.1, 5.5, 5.13</td><td>WBS, PERT, Gantt</td><td>server.js, src/app.js, repository setup</td><td>Coordination, live demo, final editing</td></tr>
+<tr><td>Ferhad Ali</td><td>220911686</td><td>1</td><td>Business Analyst</td><td>5.2, 5.4</td><td>Fishbone</td><td>—</td><td>Survey</td></tr>
+<tr><td>Ward Ayad</td><td>21090114</td><td>1</td><td>Systems Analyst</td><td>5.6 (use cases, user stories, activity)</td><td>Use case, activity ×2</td><td>—</td><td>Presentation: analysis</td></tr>
+<tr><td>Khalid Ahmed Hagi-Ainte</td><td>220911368</td><td>1</td><td>Systems Analyst, Researcher</td><td>5.3, 5.6 (DFD, decision table), 5.15</td><td>DFD context, L0, L1; decision table</td><td>src/services/claimDecision.js</td><td>Reference checking, document review</td></tr>
+<tr><td>Saleh Almasaadi</td><td>2409115323</td><td>2</td><td>System Architect</td><td>5.8</td><td>Architecture, ER, component, deployment</td><td>src/db.js, repositories, routes, auth middleware</td><td>Security review</td></tr>
+<tr><td>Abdulrahman Mansour</td><td>2309116475</td><td>2</td><td>Software Designer</td><td>5.7</td><td>Class, sequence ×2, state ×2</td><td>itemStateMachine.js, notificationService.js, lostFoundService.js</td><td>Design patterns</td></tr>
+<tr><td>Çınar Sabancı</td><td>2409115637</td><td>2</td><td>UX/UI Designer, QA</td><td>5.12</td><td>Screenshots</td><td>public/ (screens), tests/</td><td>Test execution</td></tr>
+<tr><td>Bashir Alzoubi</td><td>2409115364</td><td>2</td><td>Value / Finance Analyst</td><td>5.9, 5.10, 5.11</td><td>Decision matrix, cost–benefit table</td><td>src/services/matchingService.js</td><td>NPV / ROI calculations</td></tr>
+</table>
+<p><b>Approval:</b> all group members have read and approved this matrix.</p>
+<table class="small">
+<tr><th>Name</th><th>Approval / signature</th><th>Name</th><th>Approval / signature</th></tr>
+<tr><td>Yousif Aslan</td><td></td><td>Saleh Almasaadi</td><td></td></tr>
+<tr><td>Ferhad Ali</td><td></td><td>Abdulrahman Mansour</td><td></td></tr>
+<tr><td>Ward Ayad</td><td></td><td>Çınar Sabancı</td><td></td></tr>
+<tr><td>Khalid Ahmed Hagi-Ainte</td><td></td><td>Bashir Alzoubi</td><td></td></tr>
+</table>
+
+<!-- ============ 5.14 ============ -->
+<h2>5.14 AI Usage Statement</h2>
+<p>AI tools were used openly in this project. Every output was reviewed by the student named in the last column, who is responsible for it and can explain it. All literature references were checked to exist (title, authors, journal, year) by searching for them online.</p>
+<table class="small">
+<tr><th>Report section / part</th><th>AI used?</th><th>Tool(s)</th><th>Purpose of use</th><th>Reviewed by</th></tr>
+<tr><td>5.1 Executive Summary</td><td>Yes</td><td>Claude (Anthropic)</td><td>Drafting text from the finished sections</td><td>Yousif Aslan</td></tr>
+<tr><td>5.2 Problem Definition, Scope and Stakeholders</td><td>Yes</td><td>Claude</td><td>Drafting problem statement, scope and stakeholder table</td><td>Ferhad Ali</td></tr>
+<tr><td>5.3 Academic Literature Review</td><td>Yes</td><td>Claude (with web search)</td><td>Finding candidate papers and products, drafting summaries; each reference verified</td><td>Khalid Ahmed Hagi-Ainte</td></tr>
+<tr><td>5.4 Fact-Finding and Requirements Analysis</td><td>Yes</td><td>Claude</td><td>Writing survey questions, fishbone diagram, drafting requirements (survey answers are real responses)</td><td>Ferhad Ali</td></tr>
+<tr><td>5.5 Software Process Model and Project Management</td><td>Yes</td><td>Claude</td><td>Drafting text; Python script for FPA, COCOMO and PERT calculations; WBS, PERT and Gantt diagrams</td><td>Yousif Aslan</td></tr>
+<tr><td>5.6 Analysis Models</td><td>Yes</td><td>Claude</td><td>Generating use case, activity and DFD diagrams (PlantUML/Graphviz); drafting use case descriptions, user stories and decision table</td><td>Ward Ayad, Khalid Ahmed Hagi-Ainte</td></tr>
+<tr><td>5.7 Software Design</td><td>Yes</td><td>Claude</td><td>Generating class, sequence, state, component and deployment diagrams; drafting pattern descriptions</td><td>Abdulrahman Mansour, Saleh Almasaadi</td></tr>
+<tr><td>5.8 Technical Architecture</td><td>Yes</td><td>Claude</td><td>Architecture and ER diagrams; drafting stack, API and security text</td><td>Saleh Almasaadi</td></tr>
+<tr><td>5.9 Alternative Approaches</td><td>Yes</td><td>Claude</td><td>Drafting alternatives; calculating the weighted decision matrix</td><td>Bashir Alzoubi</td></tr>
+<tr><td>5.10 Feasibility Analysis</td><td>Yes</td><td>Claude</td><td>Drafting feasibility text</td><td>Bashir Alzoubi</td></tr>
+<tr><td>5.11 Value and Benefit Analysis</td><td>Yes</td><td>Claude</td><td>Calculating NPV, ROI and payback with a script; drafting text (assumptions chosen and checked by the team)</td><td>Bashir Alzoubi</td></tr>
+<tr><td>5.12 Implementation and Testing</td><td>Yes</td><td>Claude</td><td>Taking screenshots, writing the test case table</td><td>Çınar Sabancı</td></tr>
+<tr><td>5.13 Team Roles and Contribution Matrix</td><td>Yes</td><td>Claude</td><td>Formatting the table (roles decided by the team)</td><td>Yousif Aslan</td></tr>
+<tr><td>Software – source code</td><td>Yes</td><td>Claude (Claude Code)</td><td>Writing and debugging backend and frontend code</td><td>Yousif Aslan, Saleh Almasaadi, Abdulrahman Mansour, Bashir Alzoubi</td></tr>
+<tr><td>Software – UI design</td><td>Yes</td><td>Claude</td><td>Designing and building the screens</td><td>Çınar Sabancı</td></tr>
+<tr><td>Software – tests</td><td>Yes</td><td>Claude</td><td>Writing the 17 automated tests</td><td>Çınar Sabancı</td></tr>
+<tr><td>Presentation and video</td><td>Yes</td><td>Claude</td><td>Drafting slides and the video script (video recorded by the team)</td><td>Yousif Aslan</td></tr>
+</table>
+
+<!-- ============ 5.15 ============ -->
+<h2>5.15 References</h2>
+<p class="small">APA 7th edition.</p>
+<h4>Peer-reviewed academic sources</h4>
+<ol class="small">
+<li>Albrecht, A. J., &amp; Gaffney, J. E. (1983). Software function, source lines of code, and development effort prediction: A software science validation. <i>IEEE Transactions on Software Engineering, SE-9</i>(6), 639–648. https://doi.org/10.1109/TSE.1983.235271</li>
+<li>Boehm, B., Clark, B., Horowitz, E., Westland, C., Madachy, R., &amp; Selby, R. (1995). Cost models for future software life cycle processes: COCOMO 2.0. <i>Annals of Software Engineering, 1</i>, 57–94. https://doi.org/10.1007/BF02249046</li>
+<li>Dhanawardhana, B. M. P., et al. (2025). Enhancing lost and found systems with multi-modal deep learning: Integrating SBERT and Siamese networks for improved semantic matching. <i>Advances in Artificial Intelligence and Machine Learning, 5</i>(2), 3736–3754. https://doi.org/10.54364/AAIML.2025.52212</li>
+<li>Fielding, R. T., &amp; Taylor, R. N. (2002). Principled design of the modern Web architecture. <i>ACM Transactions on Internet Technology, 2</i>(2), 115–150. https://doi.org/10.1145/514183.514185</li>
+<li>Jørgensen, M., &amp; Shepperd, M. (2007). A systematic review of software development cost estimation studies. <i>IEEE Transactions on Software Engineering, 33</i>(1), 33–53.</li>
+<li>Murugiah, V., &amp; Mat Nawi, R. (2025). FindItHere: Lost and found item matching web application. <i>Applied Information Technology and Computer Science, 6</i>(2), 453–472.</li>
+<li>Prechelt, L., Unger, B., Tichy, W. F., Brössler, P., &amp; Votta, L. G. (2001). A controlled experiment in maintenance comparing design patterns to simpler solutions. <i>IEEE Transactions on Software Engineering, 27</i>(12), 1134–1144.</li>
+<li>Shahzan, N. F., &amp; Arbaiy, N. (2025). UTHM lost and found management system. <i>Applied Information Technology and Computer Science, 6</i>(1), 2307–2319.</li>
+<li>Spiekermann, S. (2012). The challenges of privacy by design. <i>Communications of the ACM, 55</i>(7), 38–40. https://doi.org/10.1145/2209249.2209263</li>
+<li>Zhou, M., Fung, I., Yang, L., Wan, N., Di, K., &amp; Wang, T. (2024). LostNet: A smart way for lost and find. <i>PLoS ONE, 19</i>(10), e0310998. https://doi.org/10.1371/journal.pone.0310998</li>
+</ol>
+<h4>Other sources (laws, standards, products, documents)</h4>
+<ol class="small" start="11">
+<li>Boehm, B. W. (1981). <i>Software engineering economics</i>. Prentice Hall. (Basic COCOMO coefficients)</li>
+<li>Personal Data Protection Authority (KVKK). (2016). <i>Law No. 6698 on the Protection of Personal Data</i> (official English translation). https://kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law</li>
+<li>Crowdfind. (2026). Product listing, G2. https://www.g2.com/products/crowdfind/reviews</li>
+<li>iLost for Business. (2026). Product listing, Capterra. https://www.capterra.com/p/177237/iLost-for-Business/alternatives/</li>
+<li>Chargerback. (2026). Product comparison, G2. https://www.g2.com/compare/chargerback-vs-crowdfind</li>
+<li>TED University. (n.d.). <i>Lost and found property implementation principles and procedures</i> (KYS-KL-03). https://www.tedu.edu.tr/sites/default/files/inline-files/KYS-KL-03-ENG_LostandFoundPropertyImplemantationPrinciplesandProcedures.pdf</li>
+<li>Boğaziçi University. (2025). <i>Kayıp ve buluntu eşya yönergesi</i>. https://mediastore.cc.bogazici.edu.tr/web/upload/sayfalar/105-bogazici-universitesi-kayip-ve-buluntu-esya-y-20250523-135209.pdf</li>
+<li>Koç University Library. (n.d.). <i>Lost and found items</i>. https://help.ku.edu.tr/Libhelp/lost-and-found-items-kayp-ve-buluntu-esyalar</li>
+</ol>
+
+<h2>Appendix A — Survey evidence</h2>
+<p class="todo">[Insert screenshot of the Google Forms "Responses → Summary" page here, showing the number of responses and the charts.]</p>
+
+</body>
+</html>

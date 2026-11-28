@@ -5,7 +5,7 @@ const state = { user: null, token: localStorage.getItem('token'), meta: null };
 
 // ---------- helpers ----------
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const fmtDate = (d) => (d ? new Date(d.length === 10 ? d + 'T00:00:00' : d.replace(' ', 'T') + (d.includes('Z') ? '' : 'Z')).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
 const isStaff = () => ['staff', 'admin'].includes(state.user?.role);
 const statusLabel = { OPEN: 'Open', MATCHED: 'Match found', CLAIM_PENDING: 'Claim pending', APPROVED: 'Approved', RETURNED: 'Returned', EXPIRED: 'Expired', CANCELLED: 'Cancelled' };

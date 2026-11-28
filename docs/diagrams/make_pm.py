@@ -4,7 +4,7 @@ import datetime as dt
 START = dt.date(2026, 11, 2)
 tasks = [  # id, name, predecessors, optimistic, most likely, pessimistic (days)
     ("A", "Project planning & team setup", [], 1, 2, 3),
-    ("B", "Fact-finding (survey, interview)", ["A"], 3, 4, 7),
+    ("B", "Fact-finding (survey, documents)", ["A"], 3, 4, 7),
     ("C", "Literature & market review", ["A"], 3, 5, 7),
     ("D", "Requirements analysis", ["B"], 2, 3, 4),
     ("E", "Analysis models", ["D"], 3, 4, 6),

@@ -1,0 +1,81 @@
+=== 1. FUNCTION POINT ANALYSIS (IFPUG) ===
+  EI   Register user                      Average  4
+  EI   Log in                             Low      3
+  EI   Log out                            Low      3
+  EI   Report lost/found item             High     6
+  EI   Cancel report                      Low      3
+  EI   Dismiss match                      Low      3
+  EI   Submit claim                       Average  4
+  EI   Decide claim (decision table)      High     6
+  EI   Hand over item (code)              Average  4
+  EI   Mark notifications read            Low      3
+  EI   Run 30-day expiry                  Low      3
+  EO   Match notification                 Average  5
+  EO   Claim decision + handover code     Average  5
+  EO   Office statistics dashboard        High     7
+  EO   Match list with scores             Average  5
+  EQ   Browse / search items              Average  4
+  EQ   View item details                  Average  4
+  EQ   View my claims                     Low      3
+  EQ   View notifications                 Low      3
+  EQ   View pending claims queue          Average  4
+  EQ   Get categories & locations         Low      3
+  ILF  Users                              Low      7
+  ILF  Sessions                           Low      7
+  ILF  Items                              Average  10
+  ILF  Matches                            Low      7
+  ILF  Claims                             Average  10
+  ILF  Notifications                      Low      7
+
+  Type | Low x w | Avg x w | High x w | Total
+  EI   | 6 x  3 | 3 x  4 | 2 x  6 | 42
+  EO   | 0 x  4 | 3 x  5 | 1 x  7 | 22
+  EQ   | 3 x  3 | 3 x  4 | 0 x  6 | 21
+  ILF  | 4 x  7 | 2 x 10 | 0 x 15 | 48
+  EIF  | 0 x  5 | 0 x  7 | 0 x 10 | 0
+  UFP = 133
+  GSC Data communications            3
+  GSC Distributed data processing    1
+  GSC Performance                    2
+  GSC Heavily used configuration     1
+  GSC Transaction rate               2
+  GSC Online data entry              5
+  GSC End-user efficiency            4
+  GSC Online update                  4
+  GSC Complex processing             3
+  GSC Reusability                    2
+  GSC Installation ease              3
+  GSC Operational ease               3
+  GSC Multiple sites                 1
+  GSC Facilitate change              3
+  TDI = 37   VAF = 0.65 + 0.01 x 37 = 1.02   FP = 133 x 1.02 = 135.66
+
+=== 2. COCOMO (Basic, organic mode) ===
+  KLOC = 1271/1000 = 1.271
+  KLOC^1.05 = 1.2863   E = 2.4 x 1.2863 = 3.09 person-months
+  E^0.38 = 1.5347   D = 2.5 x 1.5347 = 3.84 months
+  Staff = E / D = 3.09 / 3.84 = 0.80 persons
+  LOC per FP = 1271 / 135.66 = 9.37
+  Actual: 8 students x 60 h = 480 h = 480/152 = 3.16 person-months
+
+=== 3. COST-BENEFIT, NPV, ROI, PAYBACK (TL) ===
+  Development cost = 8 x 60 h x 250 TL = 120,000
+  Setup (domain/SSL 1,000 + training 5,000) = 6,000
+  Operating/year = hosting 12 x 600 = 7,200 + maintenance 10 h x 12 x 250 = 30,000 -> 37,200
+  Extra items returned/year = 600 x (0.60 - 0.25) = 210
+  Benefit items = 210 x 800 = 168,000; staff = 1 x 250 x 250 = 62,500; students = 600 x 1 h x 50 = 30,000
+  Full annual benefit = 260,500
+  Year | Benefit | Cost | Net | DF | PV | Cumulative net
+  0 | 0 | 126,000 | -126,000 | 1.0000 | -126,000 | -126,000
+  1 | 182,350 | 37,200 | 145,150 | 0.7692 | 111,654 | 19,150
+  2 | 234,450 | 37,200 | 197,250 | 0.5917 | 116,716 | 216,400
+  3 | 260,500 | 37,200 | 223,300 | 0.4552 | 101,639 | 439,700
+  NPV @30% = 204,008
+  ROI = (677,300 - 237,600) / 237,600 = 185.1%
+  Payback = 0.87 years = 10.4 months
+
+=== 4. WEIGHTED DECISION MATRIX ===
+  A1 Custom web app (Node.js + SQLite): 20x4 + 20x4 + 20x5 + 15x5 + 15x5 + 10x4 = 450 -> 4.50 / 5
+  A2 Native mobile app (Flutter + Firebase): 20x2 + 20x2 + 20x5 + 15x3 + 15x3 + 10x3 = 300 -> 3.00 / 5
+  A3 Commercial SaaS (e.g. Crowdfind, iLost): 20x2 + 20x5 + 20x4 + 15x2 + 15x4 + 10x2 = 330 -> 3.30 / 5
+  A4 Google Form + spreadsheet + WhatsApp: 20x5 + 20x5 + 20x1 + 15x2 + 15x3 + 10x2 = 315 -> 3.15 / 5
