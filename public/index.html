@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find It On Campus</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="topbar" hidden>
+    <a class="brand" href="#/home"><span class="logo">🔎</span> Find It <em>On Campus</em></a>
+    <nav id="nav"></nav>
+    <div class="user">
+      <a href="#/home" class="bell" id="bell" title="Notifications">🔔<span id="badge" hidden></span></a>
+      <span id="userName"></span>
+      <button class="ghost small" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+  <main id="view" class="container"></main>
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

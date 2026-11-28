@@ -1,0 +1,23 @@
+{
+  "name": "find-it-on-campus",
+  "version": "1.0.0",
+  "description": "Campus lost-and-found system: report, match, claim and verified handover",
+  "main": "server.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"tests/*.test.js\"",
+    "reset": "rm -f data.db && echo Database deleted. Run npm start to recreate it."
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
