@@ -262,7 +262,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   ], { x: 0.5, y: 2.75, w: 9.0, colW: [1.0, 2.0, 2.0, 2.0, 2.0], fontSize: 11, border: { type: "solid", pt: 0.5, color: H.accent3 }, rowH: 0.36, margin: 0.05, fontFace: "Calibri" });
 
   // ===== 12. Testing & feasibility =====
-  s = newSlide("Testing", "11  Testing & feasibility", "Tested, and feasible on every level", "Çınar", 13,
+  s = newSlide("Testing", "11  Testing & feasibility", "Tested, and feasible on every level", "Khalid", 13,
     "We wrote 17 automated tests for the decision table, the state machine, matching, security and the full claim flow, and all 17 pass. The project is feasible operationally, technically, legally under KVKK, on schedule with a 98 percent chance of finishing on time, and economically.");
   card(s, 0.5, 1.4, 4.3, 3.65, "Tests card");
   txt(s, "17 / 17", { x: 0.75, y: 1.55, w: 3.8, h: 0.75, fontSize: 44, bold: true, color: C.accent4 });
