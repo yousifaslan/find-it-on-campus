@@ -102,7 +102,7 @@ function renderLogin() {
         <div class="field"><label>University e-mail</label><input name="email" type="email" required></div>
         <div class="field"><label>Password (min 8 characters)</label><input name="password" type="password" minlength="8" required autocomplete="new-password"></div>
         <div class="field"><label class="check"><input type="checkbox" name="kvkkConsent" required>
-          I agree that my name and e-mail are processed only to return lost items, under KVKK (Law No. 6698). Data is deleted 6 months after a case closes.</label></div>
+          I agree that my name and e-mail are processed only to return lost items, under KVKK (Law No. 6698).</label></div>
         <button style="width:100%">Create account</button>
       </form>
     </div>
@@ -200,7 +200,7 @@ function renderReport(type) {
   const lost = type === 'lost';
   view.innerHTML = `
     <div class="page-head"><div><h1>${lost ? 'Report a lost item' : 'Report a found item'}</h1>
-      <div class="muted">${lost ? 'We will notify you as soon as a similar item is found.' : 'Please hand the item to the Security Office (Block A, ground floor) after reporting.'}</div></div></div>
+      <div class="muted">${lost ? 'We will notify you as soon as a similar item is found.' : 'Please hand the item to the campus Security Office after reporting.'}</div></div></div>
     <form class="card" id="reportForm" style="max-width:640px">
       <div class="field"><label>Title</label><input name="title" required minlength="3" maxlength="80" placeholder="${lost ? 'e.g. Black Samsung earbuds' : 'e.g. Wireless earbuds case'}"></div>
       <div class="grid two">
@@ -298,7 +298,7 @@ async function renderItem(id) {
 
 function claimStatusCard(c) {
   if (c.status === 'approved') {
-    return `<div class="card"><h2>Your claim is approved ✅</h2><p>Go to the <b>Security Office (Block A, ground floor)</b> with your student ID and show this code:</p>
+    return `<div class="card"><h2>Your claim is approved ✅</h2><p>Go to the <b>campus Security Office</b> with your student ID and show this code:</p>
       <div class="code">${esc(c.handover_code)}</div></div>`;
   }
   if (c.status === 'returned') return '<div class="card"><div class="notice ok">This item was handed over to you. 🎉</div></div>';

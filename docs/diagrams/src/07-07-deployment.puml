@@ -1,6 +1,6 @@
 @startuml
 !include _style.iuml
-title Deployment Diagram — Find It On Campus
+title Deployment Diagram — Find It On Campus (planned production setup)
 
 node "Student / Staff Device" <<device>> {
   node "Web Browser\n(Chrome, Safari, Firefox)" <<execution environment>> {
@@ -21,4 +21,8 @@ FE --> Nginx : HTTPS :443\nJSON over REST
 Nginx --> BE : HTTP :3000\n(localhost)
 BE --> DB : file I/O
 DB ..> BK : nightly copy
+note bottom
+  Planned production setup. For the course demo the same
+  Node.js app and SQLite file run on a laptop (localhost:3000).
+end note
 @enduml
