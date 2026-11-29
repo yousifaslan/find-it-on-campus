@@ -4,228 +4,66 @@
 <meta charset="utf-8">
 <title>Team Tasks — Group 10</title>
 <style>
-  @page { size: A4; margin: 13mm 14mm; }
-  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.42; color: #1d2433; }
-  .page { page-break-after: always; }
-  .page:last-child { page-break-after: auto; }
-  h1 { font-size: 19pt; margin: 0 0 2px; color: #2b1f4a; }
-  h2 { font-size: 15pt; margin: 0; color: #2b1f4a; }
-  .role { color: #8e4c8c; font-weight: bold; font-size: 11pt; margin: 2px 0 10px; }
-  h3 { font-size: 11pt; margin: 12px 0 4px; color: #8e4c8c; text-transform: uppercase; letter-spacing: .03em; }
-  ul, ol { margin: 2px 0 6px 18px; padding: 0; } li { margin: 2px 0; }
-  .todo { background: #fff4d6; border-radius: 8px; padding: 8px 12px; }
-  .todo li { font-weight: 600; }
-  .q { margin: 4px 0; } .q b { color: #2b1f4a; }
-  .say { background: #f3f0fa; border-radius: 8px; padding: 7px 11px; font-size: 10pt; }
-  .file { font-family: Menlo, monospace; font-size: 9pt; background: #f1f3f8; padding: 0 3px; border-radius: 3px; }
-  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 6px 0; }
-  th, td { border: 1px solid #ddd6ee; padding: 4px 6px; text-align: left; vertical-align: top; } th { background: #f3f0fa; }
-  .small { font-size: 9.5pt; color: #555; }
+  @page { size: A4; margin: 10mm 12mm; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.33; color: #1d2433; }
+  h1 { font-size: 18pt; margin: 0 0 2px; color: #2b1f4a; }
+  .sub { color: #6b7385; font-size: 10pt; margin-bottom: 10px; }
+  .all { background: #fff4d6; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+  .all ul { margin: 2px 0 0 18px; padding: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .card { border: 1px solid #ddd6ee; border-radius: 8px; padding: 6px 10px; page-break-inside: avoid; }
+  .name { font-weight: bold; font-size: 12pt; color: #2b1f4a; }
+  .role { color: #8e4c8c; font-size: 9.5pt; font-weight: bold; margin-bottom: 4px; }
+  .card p { margin: 3px 0; }
+  .lbl { font-weight: bold; }
 </style>
 </head>
 <body>
+<h1>Find It On Campus · Who does what</h1>
+<div class="sub">SWE307 · Group 10</div>
 
-<div class="page">
-  <h1>Find It On Campus · Team Tasks</h1>
-  <div class="small">SWE307 · Group 10 · One page per person. Read your page, do your tasks, learn your part.</div>
-  <h3>Rules for everyone (from the teacher's announcement)</h3>
-  <ul>
-    <li><b>Each person must be able to explain their own part.</b> If you can't, you can get <b>0 individually</b>, even if the group passes.</li>
-    <li><b>Each person must submit individually</b> by <b>Sunday 6 December 2026, 23:59</b>: the same report PDF, slides, video and GitHub link. No submission = 0.</li>
-    <li>AI was used and this is declared openly in the report (section 5.14). <b>You are listed as the reviewer of your part</b>, so read it, understand it, and tell Yousif if something is wrong.</li>
-  </ul>
-  <h3>Deadlines</h3>
-  <table>
-    <tr><th>When</th><th>What</th><th>Who</th></tr>
-    <tr><td>Today</td><td>Send the survey (Google Form)</td><td>Ferhad</td></tr>
-    <tr><td>Wed 2 Dec</td><td>Close the survey; send the results screenshot to Yousif</td><td>Ferhad</td></tr>
-    <tr><td>Thu 3 Dec</td><td>Everyone has read their page and can answer their questions</td><td>All</td></tr>
-    <tr><td>Thu 3 Dec</td><td>Record the 2-minute video</td><td>Çınar (+ Yousif)</td></tr>
-    <tr><td>Fri 4 Dec</td><td>Approve the Contribution Matrix (reply "approved" in the group)</td><td>All</td></tr>
-    <tr><td>Before 6 Dec 23:59</td><td>Submit individually: report PDF + slides + video + GitHub link</td><td>All</td></tr>
-  </table>
-  <h3>Files</h3>
-  <ul>
-    <li>Report: <span class="file">Find_It_On_Campus_Report_Group10.pdf</span></li>
-    <li>Slides: <span class="file">Find_It_On_Campus_Group10.pptx</span> · Script: <span class="file">Presentation_Script_Group10.pdf</span></li>
-    <li>Code: <b>github.com/yousifaslan/find-it-on-campus</b></li>
-  </ul>
-  <h3>The project in 30 seconds (everyone should know this)</h3>
-  <p>A web app where students report lost or found items. The system <b>matches</b> them with a score (category 40 + place 20 + date 20 + keywords 20; 50% or more = match) and notifies both sides. Found items <b>hide their details</b>, so the owner must describe them to claim. The Security Office decides with a <b>decision table</b>, and the owner gets a <b>6-digit code</b> to collect the item. Built with Node.js + Express + SQLite. NPV 204,008 TL, ROI 185%, payback 10.4 months. 17/17 tests pass.</p>
+<div class="all"><b>Everyone:</b>
+<ul>
+  <li>Read your lines in the script and practise them.</li>
+  <li>Learn the 3 things in your box, so you can answer if the teacher asks.</li>
+  <li>Reply "approved" in the group for the contribution table.</li>
+  <li><b>Submit yourself before Sunday 6 Dec, 23:59</b>: report PDF + slides + video + GitHub link. If you don't submit, you get 0.</li>
+</ul></div>
+
+<div class="grid">
+  <div class="card"><div class="name">Yousif</div><div class="role">Project Manager · Slides 1, 5, 13, 14</div>
+    <p><span class="lbl">Do:</span> Collect everything, check everyone submits.</p>
+    <p><span class="lbl">Learn:</span> 1) Incremental model (3 steps) 2) Project takes 32 days (PERT) 3) 135.66 function points, 3.09 person-months (COCOMO)</p></div>
+
+  <div class="card"><div class="name">Ferhad</div><div class="role">Business Analyst · Slides 2, 3</div>
+    <p><span class="lbl">Do:</span> Make the Google Form <b>today</b>, share it in the class groups, get 15–20 answers, send Yousif a screenshot of the results on <b>Wednesday</b>.</p>
+    <p><span class="lbl">Learn:</span> 1) The problem 2) Fishbone = causes in 6 groups 3) Functional = what it does, non-functional = how well</p></div>
+
+  <div class="card"><div class="name">Ward</div><div class="role">UX/UI Designer · Slides 4, 6</div>
+    <p><span class="lbl">Do:</span> Look at the use case and activity diagrams in the report.</p>
+    <p><span class="lbl">Learn:</span> 1) 17 use cases, 4 actors 2) include = always, extend = sometimes 3) User story = "As a…, I want…, so that…"</p></div>
+
+  <div class="card"><div class="name">Khalid</div><div class="role">QA / Test Engineer · Slides 7, 12</div>
+    <p><span class="lbl">Do:</span> Look at the DFDs and the decision table in the report.</p>
+    <p><span class="lbl">Learn:</span> 1) DFD: context → level 0 → level 1 2) Decision table: 16 rules reduced to 5 3) 17 tests, all pass</p></div>
+
+  <div class="card"><div class="name">Saleh</div><div class="role">System Architect · Slide 9</div>
+    <p><span class="lbl">Do:</span> Look at the architecture and database diagrams in the report.</p>
+    <p><span class="lbl">Learn:</span> 1) 3 tiers: browser → Node.js server → SQLite 2) 6 database tables 3) Security: hashed passwords, roles, KVKK consent</p></div>
+
+  <div class="card"><div class="name">Abdulrahman</div><div class="role">Backend Developer · Slide 8</div>
+    <p><span class="lbl">Do:</span> Look at the class, sequence and state diagrams in the report.</p>
+    <p><span class="lbl">Learn:</span> 1) Item states: Open → Matched → Claim pending → Approved → Returned 2) 5 design patterns (Strategy, Observer, Repository, State, Facade) 3) What a sequence diagram shows</p></div>
+
+  <div class="card"><div class="name">Çınar</div><div class="role">Frontend Developer · Demo laptop (slide 13) · Video</div>
+    <p><span class="lbl">Do:</span> Install Node.js, download the code from GitHub, run <b>npm install</b> then <b>npm start</b>, practise the demo. Record the 2-minute video.</p>
+    <p><span class="lbl">Learn:</span> 1) The 5 demo steps 2) The screens are HTML, CSS, JavaScript 3) It works on phones</p></div>
+
+  <div class="card"><div class="name">Bashir</div><div class="role">Finance Analyst · Slides 10, 11</div>
+    <p><span class="lbl">Do:</span> Look at sections 5.9–5.11 in the report.</p>
+    <p><span class="lbl">Learn:</span> 1) Web app won: 4.5 / 5 2) NPV 204,008 TL, ROI 185%, payback 10.4 months 3) Cost: 126,000 TL once, 37,200 TL a year</p></div>
 </div>
 
-<div class="page">
-  <h2>Yousif Aslan</h2><div class="role">Project Manager · Slides 1, 5, 13, 14</div>
-  <div class="todo"><ul>
-    <li>Coordinate the team; check everyone submits by 6 Dec</li>
-    <li>Send the survey screenshot to Claude to finish report 5.4; rebuild the PDF</li>
-    <li>Practise slide 13 talk while Çınar runs the demo</li>
-  </ul></div>
-  <h3>Your part (report)</h3>
-  <ul><li>5.1 Executive Summary · 5.5 Process model, WBS, FPA, COCOMO, PERT, Gantt · 5.13 Contribution Matrix</li></ul>
-  <h3>Learn these</h3>
-  <ul>
-    <li><b>Incremental model</b>, 3 increments: fixed deadline, working software early, clearer requirements after increment 1.</li>
-    <li><b>FPA:</b> UFP = 42 (EI) + 22 (EO) + 21 (EQ) + 48 (ILF) = 133. TDI = 37 → VAF = 0.65 + 0.37 = 1.02 → FP = 135.66.</li>
-    <li><b>COCOMO organic:</b> E = 2.4 × 1.271^1.05 = 3.09 person-months; T = 2.5 × 3.09^0.38 = 3.84 months. Actual: 480 h / 152 = 3.16 PM.</li>
-    <li><b>PERT:</b> te = (o + 4m + p) / 6. Critical path A-B-D-E-G-H-K-L-M = 32 days, σ = 1.49 days.</li>
-  </ul>
-  <h3>Likely questions</h3>
-  <div class="q"><b>Why incremental, not waterfall?</b> Waterfall gives software only at the end; with a fixed 5-week deadline that was too risky.</div>
-  <div class="q"><b>What is the critical path?</b> The longest chain of tasks with zero slack; any delay there delays the whole project.</div>
-  <div class="q"><b>What does VAF do?</b> It adjusts the raw function points (0.65–1.35) using 14 general system characteristics.</div>
-</div>
-
-<div class="page">
-  <h2>Ferhad Ali</h2><div class="role">Business Analyst · Slides 2, 3</div>
-  <div class="todo"><ol>
-    <li><b>Today:</b> open forms.google.com → new form → copy the 8 questions from <span class="file">docs/fact-finding/FACT_FINDING_KIT.md</span></li>
-    <li>Settings → turn <b>OFF</b> "Collect email addresses" (anonymous)</li>
-    <li>Send the link in the SWE307 Section 1 and Section 2 WhatsApp groups; ask friends too. Target <b>15–20 real answers</b></li>
-    <li><b>Wed 2 Dec:</b> Responses → Summary → screenshot the whole page → send to Yousif</li>
-  </ol></div>
-  <h3>Your part (report)</h3>
-  <ul><li>5.2 Problem, scope, stakeholders · 5.4 Fact-finding, fishbone diagram, requirements (15 FR, 10 NFR)</li></ul>
-  <h3>Learn these</h3>
-  <ul>
-    <li>Problem: posts get buried in WhatsApp, no record or matching, no ownership check, no procedure on the university website.</li>
-    <li>Fact-finding: <b>survey</b> + <b>document review</b> (university websites, KVKK law).</li>
-    <li>Fishbone: 6 categories — People, Process, Technology, Communication, Policy, Environment (18 causes).</li>
-    <li>Stakeholders: students, finders, Security Office, admin, management, IT, KVKK officer.</li>
-  </ul>
-  <h3>Likely questions</h3>
-  <div class="q"><b>Functional vs non-functional?</b> Functional = what the system does (report, match, claim). Non-functional = how well (fast, secure, usable).</div>
-  <div class="q"><b>Why a fishbone?</b> To find the root causes of the problem, grouped by category, before designing the solution.</div>
-  <div class="q"><b>What is out of scope?</b> Native mobile app, photo recognition, SMS/e-mail, university login integration.</div>
-</div>
-
-<div class="page">
-  <h2>Ward Ayad</h2><div class="role">UX/UI Designer · Slides 4, 6</div>
-  <div class="todo"><ul>
-    <li>Read report 5.6.1–5.6.4 and look at the use case + 2 activity diagrams</li>
-    <li>Open the app once (ask Çınar) and follow the flow: report → match → claim → handover</li>
-    <li>Practise your slide 4 and 6 lines</li>
-  </ul></div>
-  <h3>Your part (report)</h3>
-  <ul><li>5.6 Use case diagram, use case descriptions (UC3, UC9, UC12, UC14), user stories (US1–US10), activity diagrams (user flows)</li></ul>
-  <h3>Learn these</h3>
-  <ul>
-    <li><b>4 actors:</b> Student, Security staff, Admin (inherits from staff), System clock. <b>17 use cases.</b></li>
-    <li><b>«include»</b> = always happens (Report item includes Auto-match). <b>«extend»</b> = only sometimes (Approve high-value extends Review claim).</li>
-    <li>User story format: "As a [user], I want [goal], so that [reason]" + acceptance criteria.</li>
-    <li>Activity diagram 2 uses <b>swimlanes</b>: Student / System / Security Office.</li>
-  </ul>
-  <h3>Likely questions</h3>
-  <div class="q"><b>Difference between include and extend?</b> Include is mandatory every time; extend is optional and happens only under a condition.</div>
-  <div class="q"><b>Why is Admin connected to Staff with a triangle arrow?</b> Generalisation: Admin can do everything staff can, plus more.</div>
-  <div class="q"><b>What is a precondition?</b> What must be true before the use case starts (e.g. the student is logged in).</div>
-</div>
-
-<div class="page">
-  <h2>Khalid Ahmed Hagi-Ainte</h2><div class="role">QA / Test Engineer · Slides 7, 12</div>
-  <div class="todo"><ul>
-    <li>Read report 5.3 (literature), 5.6.5–5.6.6 (DFDs, decision table), 5.12.2 (tests)</li>
-    <li>Know 3 of the 10 papers well (suggested: LostNet, UTHM system, Albrecht &amp; Gaffney)</li>
-    <li>Ask Çınar to run <span class="file">npm test</span> once so you see "17 pass"</li>
-  </ul></div>
-  <h3>Your part</h3>
-  <ul><li>5.3 Literature · 5.6 DFDs + decision table · 5.15 References · tests in <span class="file">tests/</span> · <span class="file">src/services/claimDecision.js</span></li></ul>
-  <h3>Learn these</h3>
-  <ul>
-    <li><b>DFD levels:</b> Context (whole system = one process) → Level 0 (7 processes, 6 data stores) → Level 1 (process 4.0 Manage Claims split into 4.1–4.6).</li>
-    <li><b>Decision table:</b> 4 conditions (ID checked, proof matches, high value, admin) → 2⁴ = 16 rules → reduced to <b>5</b> by merging rules with the same action ("–" = doesn't matter).</li>
-    <li><b>Tests:</b> 10 unit tests (decision table, state machine, matching) + 7 API tests (login, roles, KVKK, full flow). All 17 pass.</li>
-  </ul>
-  <h3>Likely questions</h3>
-  <div class="q"><b>Why can't data go from a data store straight to a user?</b> DFD rule: data must pass through a process.</div>
-  <div class="q"><b>How did you reduce 16 rules to 5?</b> If proof doesn't match, the other conditions don't matter → those 8 rules become 1 (R1). Same idea for the others.</div>
-  <div class="q"><b>What is the difference between a unit and an API test?</b> Unit tests one function; API tests run the real server end to end.</div>
-</div>
-
-<div class="page">
-  <h2>Saleh Almasaadi</h2><div class="role">System Architect · Slide 9</div>
-  <div class="todo"><ul>
-    <li>Read report 5.8 and look at the architecture, ER, component and deployment diagrams</li>
-    <li>Open these files on GitHub and read the comments at the top: <span class="file">src/db.js</span>, <span class="file">src/repositories/index.js</span>, <span class="file">src/routes/api.js</span>, <span class="file">src/middleware/auth.js</span></li>
-    <li>Practise your slide 9 lines</li>
-  </ul></div>
-  <h3>Learn these</h3>
-  <ul>
-    <li><b>3 tiers:</b> Presentation (browser web app) → Application (Node.js + Express: API, business, data access layers) → Data (SQLite).</li>
-    <li><b>Why each tech:</b> Node.js = same language on client and server; Express = simple routing; SQLite = no database server, one file, easy backup.</li>
-    <li><b>6 tables:</b> users, sessions, items, matches, claims, notifications. Lost and found items share one table with a <i>type</i> column.</li>
-    <li><b>Security:</b> scrypt + salt password hashing, random tokens that expire after 12 h, role checks, parameterised SQL (no SQL injection), HTML escaping (no XSS), KVKK consent at registration.</li>
-  </ul>
-  <h3>Likely questions</h3>
-  <div class="q"><b>Why SQLite and not MySQL?</b> One campus, small load; no server to install; enough for the demo. Repository pattern lets us switch later.</div>
-  <div class="q"><b>How do you stop SQL injection?</b> All queries use parameters (?), user text is never pasted into SQL.</div>
-  <div class="q"><b>What does KVKK require here?</b> Explicit consent (Art. 5), minimum data, use only for returning items.</div>
-</div>
-
-<div class="page">
-  <h2>Abdulrahman Mansour</h2><div class="role">Backend Developer · Slide 8</div>
-  <div class="todo"><ul>
-    <li>Read report 5.7 and look at the class, 2 sequence and 2 state diagrams</li>
-    <li>Open on GitHub and read: <span class="file">src/services/lostFoundService.js</span>, <span class="file">itemStateMachine.js</span>, <span class="file">notificationService.js</span></li>
-    <li>Practise your slide 8 lines</li>
-  </ul></div>
-  <h3>Learn these</h3>
-  <ul>
-    <li><b>Class diagram:</b> 3 layers — domain entities (User, Item, Match, Claim, Notification, Session), business services, repositories.</li>
-    <li><b>Item states:</b> OPEN → MATCHED → CLAIM_PENDING → APPROVED → RETURNED; also EXPIRED (30 days) and CANCELLED.</li>
-    <li><b>5 design patterns:</b> Strategy (matching algorithm can be swapped), Observer (events → notifications), Repository (all SQL in one place), State (only allowed status changes), Facade (one service for all use cases).</li>
-    <li><b>Sequence diagram 2:</b> claim → decision table → code → handover.</li>
-  </ul>
-  <h3>Likely questions</h3>
-  <div class="q"><b>Why the Strategy pattern?</b> Matching may change later (e.g. photo matching); a new strategy plugs in without changing other code.</div>
-  <div class="q"><b>What does the Observer do?</b> The service just announces "match found"; the notification code listens and creates messages. Easy to add e-mail later.</div>
-  <div class="q"><b>Can an item go from RETURNED back to OPEN?</b> No — the state machine blocks it (test TC-07).</div>
-</div>
-
-<div class="page">
-  <h2>Çınar Sabancı</h2><div class="role">Frontend / Mobile Developer · Demo laptop (slide 13) · Video</div>
-  <div class="todo"><ol>
-    <li>Install <b>Node.js 22 or newer</b> (nodejs.org) on your laptop</li>
-    <li>Download the code: GitHub → green "Code" button → Download ZIP (or <span class="file">git clone</span>)</li>
-    <li>In the folder: <span class="file">npm install</span> → <span class="file">npm start</span> → open <b>localhost:3000</b></li>
-    <li>Practise the 5 demo steps (below) until it takes under 30 seconds</li>
-    <li>Record the 2-minute video with a screen recorder (script coming from Yousif)</li>
-  </ol></div>
-  <h3>Your part</h3>
-  <ul><li>5.12 implementation and screenshots · all screens in <span class="file">public/</span> (<span class="file">index.html</span>, <span class="file">app.js</span>, <span class="file">styles.css</span>)</li></ul>
-  <h3>Demo steps (password demo1234, use the demo buttons on the login page)</h3>
-  <ol>
-    <li>Before class: <span class="file">npm run reset</span> then <span class="file">npm start</span></li>
-    <li><b>Ayşe</b> → Home shows 91% match → open the found earbuds → write a claim ("black Samsung buds, scratch on the lid") → submit</li>
-    <li><b>Security staff</b> → Security Office → tick both boxes → Apply → "R4 NEED_ADMIN"</li>
-    <li><b>Admin</b> → tick both → Apply → approved. Log in as <b>Ayşe</b>, open the item → 6-digit code</li>
-    <li><b>Security/Admin</b> → enter the code → Hand over → "Case closed"</li>
-  </ol>
-  <h3>Likely questions</h3>
-  <div class="q"><b>What is the frontend built with?</b> Plain HTML, CSS and JavaScript as a single-page app; it talks to the server with JSON.</div>
-  <div class="q"><b>Does it work on phones?</b> Yes, the layout is responsive.</div>
-</div>
-
-<div class="page">
-  <h2>Bashir Alzoubi</h2><div class="role">Value / Finance Analyst · Slides 10, 11</div>
-  <div class="todo"><ul>
-    <li>Read report 5.9, 5.10, 5.11 carefully — the numbers are the most likely questions</li>
-    <li>Open <span class="file">src/services/matchingService.js</span> and understand the score</li>
-    <li>Practise your slide 10 and 11 lines</li>
-  </ul></div>
-  <h3>Learn these</h3>
-  <ul>
-    <li><b>4 alternatives:</b> custom web app (4.50), commercial SaaS (3.30), Google Form + WhatsApp (3.15), native mobile app (3.00). Score = Σ(weight × score) / 100.</li>
-    <li><b>Costs:</b> 126,000 TL once (480 h × 250 TL + 6,000) + 37,200 TL/year (hosting 7,200 + maintenance 30,000).</li>
-    <li><b>Benefits:</b> 260,500 TL/year at full use = extra items returned 168,000 + staff time 62,500 + student time 30,000. Adoption 70% / 90% / 100%.</li>
-    <li><b>NPV</b> = −126,000 + 145,150/1.3 + 197,250/1.3² + 223,300/1.3³ = <b>204,008 TL</b>. <b>ROI</b> = (677,300 − 237,600) / 237,600 = <b>185.1%</b>. <b>Payback</b> = 126,000 / 145,150 = <b>0.87 years = 10.4 months</b>.</li>
-    <li><b>Matching:</b> category 40 + location 20 + date 20 (full on same day, 0 after 14 days) + keyword similarity 20. Match if ≥ 50.</li>
-  </ul>
-  <h3>Likely questions</h3>
-  <div class="q"><b>Why a 30% discount rate?</b> High inflation and interest rates in Turkey; money later is worth much less than money now.</div>
-  <div class="q"><b>What if items had no value?</b> We checked (sensitivity): NPV becomes negative, so the value comes mainly from returned items — the main goal.</div>
-  <div class="q"><b>Five feasibility types?</b> Operational, technical, legal, schedule, economic — all feasible.</div>
-</div>
-
+<p class="sub" style="margin-top:10px">Want more detail? See the Study Guide PDF: one page per person with likely teacher questions and answers.</p>
 </body>
 </html>
