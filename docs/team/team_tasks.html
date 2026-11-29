@@ -4,66 +4,81 @@
 <meta charset="utf-8">
 <title>Team Tasks — Group 10</title>
 <style>
-  @page { size: A4; margin: 10mm 12mm; }
-  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.33; color: #1d2433; }
+  @page { size: A4; margin: 11mm 12mm; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #1d2433; }
   h1 { font-size: 18pt; margin: 0 0 2px; color: #2b1f4a; }
-  .sub { color: #6b7385; font-size: 10pt; margin-bottom: 10px; }
-  .all { background: #fff4d6; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
-  .all ul { margin: 2px 0 0 18px; padding: 0; }
+  .sub { color: #6b7385; font-size: 10pt; margin-bottom: 8px; }
+  .all { background: #fff4d6; border-radius: 8px; padding: 7px 12px; margin-bottom: 9px; }
+  .all ul, .card ul { margin: 2px 0 0 18px; padding: 0; } li { margin: 1px 0; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .card { border: 1px solid #ddd6ee; border-radius: 8px; padding: 6px 10px; page-break-inside: avoid; }
   .name { font-weight: bold; font-size: 12pt; color: #2b1f4a; }
-  .role { color: #8e4c8c; font-size: 9.5pt; font-weight: bold; margin-bottom: 4px; }
-  .card p { margin: 3px 0; }
-  .lbl { font-weight: bold; }
+  .role { color: #8e4c8c; font-size: 9.5pt; font-weight: bold; margin-bottom: 2px; }
+  .when { color: #c0392b; font-weight: bold; }
 </style>
 </head>
 <body>
-<h1>Find It On Campus · Who does what</h1>
-<div class="sub">SWE307 · Group 10</div>
+<h1>Find It On Campus · Tasks</h1>
+<div class="sub">SWE307 · Group 10 · What each person has to DO. (What to learn is in the Study PDF.)</div>
 
-<div class="all"><b>Everyone:</b>
+<div class="all"><b>Everyone</b>
 <ul>
-  <li>Read your lines in the script and practise them.</li>
-  <li>Learn the 3 things in your box, so you can answer if the teacher asks.</li>
-  <li>Reply "approved" in the group for the contribution table.</li>
-  <li><b>Submit yourself before Sunday 6 Dec, 23:59</b>: report PDF + slides + video + GitHub link. If you don't submit, you get 0.</li>
+  <li>Read your page in the <b>Study PDF</b> and your lines in the <b>Script PDF</b> — <span class="when">by Thu 3 Dec</span></li>
+  <li>Reply <b>"approved"</b> in the group for the contribution table — <span class="when">by Fri 4 Dec</span></li>
+  <li><b>Submit yourself</b>: report PDF + slides + video + GitHub link — <span class="when">before Sun 6 Dec, 23:59</span> (no submission = 0)</li>
 </ul></div>
 
 <div class="grid">
   <div class="card"><div class="name">Yousif</div><div class="role">Project Manager · Slides 1, 5, 13, 14</div>
-    <p><span class="lbl">Do:</span> Collect everything, check everyone submits.</p>
-    <p><span class="lbl">Learn:</span> 1) Incremental model (3 steps) 2) Project takes 32 days (PERT) 3) 135.66 function points, 3.09 person-months (COCOMO)</p></div>
+    <ul>
+      <li>Send Ferhad's survey screenshot to Claude to finish the report — <span class="when">Wed 2 Dec</span></li>
+      <li>Record the 2-minute video and add the voice-over — <span class="when">Thu 3 Dec</span></li>
+      <li>Send everyone the final files and check all 8 submitted — <span class="when">Sun 6 Dec</span></li>
+    </ul></div>
 
   <div class="card"><div class="name">Ferhad</div><div class="role">Business Analyst · Slides 2, 3</div>
-    <p><span class="lbl">Do:</span> Make the Google Form <b>today</b>, share it in the class groups, get 15–20 answers, send Yousif a screenshot of the results on <b>Wednesday</b>.</p>
-    <p><span class="lbl">Learn:</span> 1) The problem 2) Fishbone = causes in 6 groups 3) Functional = what it does, non-functional = how well</p></div>
+    <ul>
+      <li>Make the Google Form (8 questions, email collection OFF) — <span class="when">today</span></li>
+      <li>Share it in the Section 1 and 2 WhatsApp groups; get 15–20 answers</li>
+      <li>Screenshot Responses → Summary and send it to Yousif — <span class="when">Wed 2 Dec</span></li>
+    </ul></div>
 
   <div class="card"><div class="name">Ward</div><div class="role">UX/UI Designer · Slides 4, 6</div>
-    <p><span class="lbl">Do:</span> Look at the use case and activity diagrams in the report.</p>
-    <p><span class="lbl">Learn:</span> 1) 17 use cases, 4 actors 2) include = always, extend = sometimes 3) User story = "As a…, I want…, so that…"</p></div>
+    <ul>
+      <li>Practise your lines for slides 4 and 6</li>
+      <li>Open the app once with Çınar and follow the flow</li>
+    </ul></div>
 
   <div class="card"><div class="name">Khalid</div><div class="role">QA / Test Engineer · Slides 7, 12</div>
-    <p><span class="lbl">Do:</span> Look at the DFDs and the decision table in the report.</p>
-    <p><span class="lbl">Learn:</span> 1) DFD: context → level 0 → level 1 2) Decision table: 16 rules reduced to 5 3) 17 tests, all pass</p></div>
+    <ul>
+      <li>Practise your lines for slides 7 and 12</li>
+      <li>Open 3 links in the report's reference list to check they work</li>
+    </ul></div>
 
   <div class="card"><div class="name">Saleh</div><div class="role">System Architect · Slide 9</div>
-    <p><span class="lbl">Do:</span> Look at the architecture and database diagrams in the report.</p>
-    <p><span class="lbl">Learn:</span> 1) 3 tiers: browser → Node.js server → SQLite 2) 6 database tables 3) Security: hashed passwords, roles, KVKK consent</p></div>
+    <ul>
+      <li>Practise your lines for slide 9</li>
+      <li>On GitHub, read the comments at the top of <b>db.js</b>, <b>repositories/index.js</b>, <b>routes/api.js</b>, <b>middleware/auth.js</b></li>
+    </ul></div>
 
   <div class="card"><div class="name">Abdulrahman</div><div class="role">Backend Developer · Slide 8</div>
-    <p><span class="lbl">Do:</span> Look at the class, sequence and state diagrams in the report.</p>
-    <p><span class="lbl">Learn:</span> 1) Item states: Open → Matched → Claim pending → Approved → Returned 2) 5 design patterns (Strategy, Observer, Repository, State, Facade) 3) What a sequence diagram shows</p></div>
+    <ul>
+      <li>Practise your lines for slide 8</li>
+      <li>On GitHub, read the comments in <b>lostFoundService.js</b>, <b>itemStateMachine.js</b>, <b>notificationService.js</b></li>
+    </ul></div>
 
-  <div class="card"><div class="name">Çınar</div><div class="role">Frontend Developer · Demo laptop (slide 13) · Video</div>
-    <p><span class="lbl">Do:</span> Install Node.js, download the code from GitHub, run <b>npm install</b> then <b>npm start</b>, practise the demo. Record the 2-minute video.</p>
-    <p><span class="lbl">Learn:</span> 1) The 5 demo steps 2) The screens are HTML, CSS, JavaScript 3) It works on phones</p></div>
+  <div class="card"><div class="name">Çınar</div><div class="role">Frontend Developer · Runs the demo laptop (slide 13)</div>
+    <ul>
+      <li>Install Node.js 22+, download the code from GitHub, run <b>npm install</b> then <b>npm start</b> — <span class="when">by Wed 2 Dec</span></li>
+      <li>Practise the 5 demo steps for the class presentation</li>
+      <li>Bring the laptop on presentation day</li>
+    </ul></div>
 
   <div class="card"><div class="name">Bashir</div><div class="role">Finance Analyst · Slides 10, 11</div>
-    <p><span class="lbl">Do:</span> Look at sections 5.9–5.11 in the report.</p>
-    <p><span class="lbl">Learn:</span> 1) Web app won: 4.5 / 5 2) NPV 204,008 TL, ROI 185%, payback 10.4 months 3) Cost: 126,000 TL once, 37,200 TL a year</p></div>
+    <ul>
+      <li>Practise your lines for slides 10 and 11</li>
+      <li>Read report sections 5.9, 5.10 and 5.11 (the numbers)</li>
+    </ul></div>
 </div>
-
-<p class="sub" style="margin-top:10px">Want more detail? See the Study Guide PDF: one page per person with likely teacher questions and answers.</p>
 </body>
 </html>
