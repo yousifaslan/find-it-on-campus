@@ -56,5 +56,5 @@ One missing item = grade 50 instead of 100. Deadline: **Sun 6 Dec 2026, 23:59**.
 - [ ] Fix Ward's student ID in the registration Excel to 210901114 (it shows 21090114)
 - [ ] Record the 2-minute video
 - [ ] Each member reads their explain sheet and can explain their part
-- [ ] All 8 approve the Contribution Matrix
+- [x] All 8 approve the Contribution Matrix (29 Nov)
 - [ ] All 8 submit individually before 6 Dec, 23:59
