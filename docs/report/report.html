@@ -27,6 +27,11 @@
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .shots figure { margin: 0 0 6px; }
   .formula { font-family: Menlo, Consolas, monospace; font-size: 9pt; background: #f5f6fa; border-left: 3px solid #2148c4; padding: 6px 10px; margin: 6px 0 10px; white-space: pre-wrap; }
+  .survey { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; }
+  .sq { page-break-inside:avoid; font-size:9.5pt; }
+  .sr { display:flex; align-items:center; gap:6px; margin:2px 0; }
+  .sl { width:42%; } .sb { flex:1; background:#eee9f6; height:10px; border-radius:3px; } .sb i { display:block; height:100%; background:#7b4fa8; border-radius:3px; }
+  .sn { width:58px; text-align:right; color:#555; }
   .todo { background: #fff4b3; border: 1px dashed #c9a200; padding: 2px 4px; }
   .box { border: 1px solid #b9c0d0; background: #f8f9fd; padding: 8px 12px; margin: 8px 0; }
   .cover { text-align: center; padding-top: 30mm; }
@@ -160,11 +165,22 @@
 <h3>5.4.1 Fact-finding techniques used</h3>
 <table>
 <tr><th>Technique</th><th>What we did</th><th>Evidence</th></tr>
-<tr><td>Survey</td><td>Anonymous 8-question Google Forms survey shared in the SWE307 Section 1 and Section 2 WhatsApp groups. <span class="todo">[Dates: __ to __ ; responses: __]</span></td><td>Appendix A: screenshot of the Google Forms summary page</td></tr>
+<tr><td>Survey</td><td>Anonymous 8-question Google Forms survey shared in the SWE307 Section 1 and Section 2 WhatsApp groups. Open 29–30 Nov 2026; <b>16 responses</b>.</td><td>Appendix A: summary of all 16 responses (raw export in the GitHub repo: <code>docs/report/survey/survey_responses.csv</code>)</td></tr>
 <tr><td>Document review</td><td>Reviewed the İstinye University website, published lost-property procedures of other Turkish universities, and KVKK Law No. 6698 (29 Nov 2026)</td><td>Findings below; sources in References</td></tr>
 </table>
 <h4>Survey results</h4>
-<p class="todo">[TO FILL from the Google Forms summary] Q1: __% lost an item in the last 12 months · Q2 top categories: __ · Q3 top locations: __ · Q4: __% got it back · Q5 most used search methods: __ · Q6: __% know where to report · Q7: __% would use an official website · Q8 top features: __</p>
+<table>
+<tr><th style="width:44%">Question</th><th>Result</th></tr>
+<tr><td>Q1 Lost an item on campus in the last 12 months?</td><td><b>9 of 16 (56%)</b> said yes</td></tr>
+<tr><td>Q2 What was lost? (9 people, more than one answer allowed)</td><td>Electronics 5 · Keys 2 · Student ID 2 · Clothing 2 · Wallet/cards 1</td></tr>
+<tr><td>Q3 Where?</td><td>Don't know 3 · Classroom 2 · Lab 2 · Parking 2 · Gym 1 · Bus/shuttle 1</td></tr>
+<tr><td>Q4 Got it back?</td><td>4 of 9 yes (44%), <b>5 of 9 never got it back</b></td></tr>
+<tr><td>Q5 How did you search?</td><td>Asked security 5 · Went back to the place 3 · WhatsApp group 2 · Instagram 1 · Asked friends 1 · Did nothing 1</td></tr>
+<tr><td>Q6 Know where to report a lost item?</td><td>Yes 7 (44%) · <b>No or not sure 9 (56%)</b></td></tr>
+<tr><td>Q7 Would use one official campus website?</td><td>Yes 6 (38%) · Maybe 7 (44%) · No 3 (19%), so <b>81% yes or maybe</b></td></tr>
+<tr><td>Q8 Most wanted features (16 people)</td><td>Notifications 9 · Photo upload 8 · Secure handover code 6 · Automatic matching 4 · Search by category/location 2</td></tr>
+</table>
+<p><b>What the survey tells us.</b> More than half of the students lost something, mostly electronics, and more than half of those never got it back. Most do not know where to report a loss, and the Security Office is the place they go first, so the system is built around the Security Office (FR10–FR12). Students want notifications most (FR6), which the system sends automatically. Photo upload came second; it is left for a future version, because a photo of a found item would show the hidden details that owners must describe to prove ownership (FR8). The survey is small (16 answers), so it supports the requirements but is not a statistical sample. Its return rate (4 of 9, 44%) is higher than the 25% assumed in Section 5.11, so the benefit in 5.11 may be optimistic.</p>
 <h4>Document review findings</h4>
 <ul>
 <li>The İstinye University website has no lost-and-found page or published procedure (search on 29 Nov 2026).</li>
@@ -476,7 +492,7 @@ A2 = (40+40+100+45+45+30) / 100 = 3.00     A3 = (40+100+80+30+60+20) / 100 = 3.3
 <h2>5.10 Feasibility Analysis</h2>
 <table>
 <tr><th style="width:18%">Type</th><th>Assessment</th><th style="width:12%">Result</th></tr>
-<tr><td><b>Operational</b></td><td>Students already use phones and web forms daily; reporting takes under a minute. Security staff currently handle items manually and the dashboard replaces the paper logbook. The survey checks whether students would use an official website <span class="todo">[Q7 result: __%]</span>. Training for staff takes about one hour.</td><td>Feasible</td></tr>
+<tr><td><b>Operational</b></td><td>Students already use phones and web forms daily; reporting takes under a minute. Security staff currently handle items manually and the dashboard replaces the paper logbook. The survey checks whether students would use an official website and 81% answered yes (38%) or maybe (44%); only 19% said no. Training for staff takes about one hour.</td><td>Feasible</td></tr>
 <tr><td><b>Technical</b></td><td>The system uses mature, free technologies (Node.js, Express, SQLite) that the team knows. The working prototype passes all 17 tests. One small server is enough for one campus; SQLite handles this load easily.</td><td>Feasible</td></tr>
 <tr><td><b>Legal</b></td><td>Personal data is processed under KVKK Law No. 6698: explicit consent at registration (Art. 5), data minimisation and purpose limitation (Art. 4), no public phone numbers. Before going live, the university's data protection officer must approve the privacy notice. All used libraries are open source (Express: MIT licence).</td><td>Feasible with privacy notice</td></tr>
 <tr><td><b>Schedule</b></td><td>PERT gives an expected duration of 32.00 days (σ = 1.49 days) against a 35-day window (2 Nov – 6 Dec), so the probability of finishing on time is about 97.8%. The working app was finished before the deadline.</td><td>Feasible</td></tr>
@@ -677,7 +693,8 @@ security@campus.edu (staff), admin@campus.edu (admin)</div>
 </ol>
 
 <h2>Appendix A — Survey evidence</h2>
-<p class="todo">[Insert screenshot of the Google Forms "Responses → Summary" page here, showing the number of responses and the charts.]</p>
+<p>Google Forms survey "Campus Lost &amp; Found", open 29–30 Nov 2026, 16 anonymous responses. The charts below are drawn from the exported responses file (<code>docs/report/survey/survey_responses.csv</code> in the GitHub repo).</p>
+<div class="survey"><div class="sq"><b>Q1 Lost an item in the last 12 months? (16)</b><div class="sr"><span class="sl">Yes</span><span class="sb"><i style="width:56%"></i></span><span class="sn">9 (56%)</span></div><div class="sr"><span class="sl">No</span><span class="sb"><i style="width:44%"></i></span><span class="sn">7 (44%)</span></div></div><div class="sq"><b>Q4 Got it back? (9)</b><div class="sr"><span class="sl">Yes</span><span class="sb"><i style="width:44%"></i></span><span class="sn">4 (44%)</span></div><div class="sr"><span class="sl">No</span><span class="sb"><i style="width:56%"></i></span><span class="sn">5 (56%)</span></div></div><div class="sq"><b>Q6 Know where to report? (16)</b><div class="sr"><span class="sl">Yes</span><span class="sb"><i style="width:44%"></i></span><span class="sn">7 (44%)</span></div><div class="sr"><span class="sl">No</span><span class="sb"><i style="width:38%"></i></span><span class="sn">6 (38%)</span></div><div class="sr"><span class="sl">Not sure</span><span class="sb"><i style="width:19%"></i></span><span class="sn">3 (19%)</span></div></div><div class="sq"><b>Q7 Would use an official website? (16)</b><div class="sr"><span class="sl">Yes</span><span class="sb"><i style="width:38%"></i></span><span class="sn">6 (38%)</span></div><div class="sr"><span class="sl">Maybe</span><span class="sb"><i style="width:44%"></i></span><span class="sn">7 (44%)</span></div><div class="sr"><span class="sl">No</span><span class="sb"><i style="width:19%"></i></span><span class="sn">3 (19%)</span></div></div><div class="sq"><b>Q8 Most wanted features (16, up to 3 each)</b><div class="sr"><span class="sl">Notifications</span><span class="sb"><i style="width:56%"></i></span><span class="sn">9 (56%)</span></div><div class="sr"><span class="sl">Photo upload</span><span class="sb"><i style="width:50%"></i></span><span class="sn">8 (50%)</span></div><div class="sr"><span class="sl">Secure handover code</span><span class="sb"><i style="width:38%"></i></span><span class="sn">6 (38%)</span></div><div class="sr"><span class="sl">Automatic matching</span><span class="sb"><i style="width:25%"></i></span><span class="sn">4 (25%)</span></div><div class="sr"><span class="sl">Search by category/location</span><span class="sb"><i style="width:12%"></i></span><span class="sn">2 (12%)</span></div></div><div class="sq"><b>Q2 What was lost? (9)</b><div class="sr"><span class="sl">Electronics</span><span class="sb"><i style="width:56%"></i></span><span class="sn">5 (56%)</span></div><div class="sr"><span class="sl">Keys</span><span class="sb"><i style="width:22%"></i></span><span class="sn">2 (22%)</span></div><div class="sr"><span class="sl">Student ID</span><span class="sb"><i style="width:22%"></i></span><span class="sn">2 (22%)</span></div><div class="sr"><span class="sl">Clothing</span><span class="sb"><i style="width:22%"></i></span><span class="sn">2 (22%)</span></div><div class="sr"><span class="sl">Wallet / cards</span><span class="sb"><i style="width:11%"></i></span><span class="sn">1 (11%)</span></div></div><div class="sq"><b>Q5 How did you search? (9)</b><div class="sr"><span class="sl">Asked security</span><span class="sb"><i style="width:56%"></i></span><span class="sn">5 (56%)</span></div><div class="sr"><span class="sl">Went back to the place</span><span class="sb"><i style="width:33%"></i></span><span class="sn">3 (33%)</span></div><div class="sr"><span class="sl">WhatsApp group</span><span class="sb"><i style="width:22%"></i></span><span class="sn">2 (22%)</span></div><div class="sr"><span class="sl">Instagram</span><span class="sb"><i style="width:11%"></i></span><span class="sn">1 (11%)</span></div><div class="sr"><span class="sl">Asked friends</span><span class="sb"><i style="width:11%"></i></span><span class="sn">1 (11%)</span></div><div class="sr"><span class="sl">Did nothing</span><span class="sb"><i style="width:11%"></i></span><span class="sn">1 (11%)</span></div></div></div>
 
 </body>
 </html>
