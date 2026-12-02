@@ -5,6 +5,9 @@ SWE307 – Software Systems Analysis and Design, Fall 2026 term project · İsti
 
 ![Approved claim with one-time handover code](docs/report/screenshots/08-approved-code.jpg)
 
+## 🌐 Live demo
+**https://find-it-on-campus.onrender.com**: log in with the demo buttons (password `demo1234`). Free hosting: the first visit after a quiet period can take up to a minute to load.
+
 ## Project documents
 | Document | File |
 |----------|------|
