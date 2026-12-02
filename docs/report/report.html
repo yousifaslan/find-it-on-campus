@@ -458,7 +458,7 @@ Probability of finishing within 35 days: Z = (35 − 32) / 1.49 = 2.01 → about
 <li><b>Input validation:</b> lengths, categories, locations and dates are checked on the server; request bodies are limited to 50 KB.</li>
 <li><b>Injection and XSS:</b> all SQL uses parameters; all user text is HTML-escaped before display.</li>
 <li><b>HTTP headers:</b> <code>X-Content-Type-Options</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>; production runs behind HTTPS (deployment diagram).</li>
-<li><b>Ownership protection:</b> found-item details are hidden; claims require proof, the decision table and a one-time code.</li>
+<li><b>Ownership protection:</b> found-item details are hidden; claims require proof, the decision table and a one-time code. The server sends the code only to the claimant, never to staff or the finder, so the owner must come to the desk in person.</li>
 <li><b>KVKK (Law No. 6698):</b> explicit consent is required at registration (Art. 5(1)); only name, e-mail and role are stored (data minimisation, Art. 4); no phone numbers are shown publicly; data is used only to return items (purpose limitation); a privacy notice must be approved by the university's data protection officer before going live.</li>
 </ul>
 
@@ -602,7 +602,7 @@ Payback = 0 + 126,000 / 145,150 = 0.87 years = 0.87 × 12 = 10.4 months</div>
 <tr><td>TC-13</td><td>KVKK consent</td><td>register without consent / with consent</td><td>400 / 201</td><td>Pass</td></tr>
 <tr><td>TC-14</td><td>Input validation</td><td>invalid title, category, date</td><td>400</td><td>Pass</td></tr>
 <tr><td>TC-15</td><td>Role check</td><td>student calls stats / decide</td><td>403</td><td>Pass</td></tr>
-<tr><td>TC-16</td><td>Full flow</td><td>report → match → claim → R4 → R5 → wrong code → right code</td><td>match 1, details hidden, double claim 409, NEED_ADMIN, APPROVE, 400, RETURNED</td><td>Pass</td></tr>
+<tr><td>TC-16</td><td>Full flow</td><td>report → match → claim → R4 → R5 → wrong code → right code</td><td>match 1, details hidden, double claim 409, NEED_ADMIN, APPROVE, code hidden from staff, 400, RETURNED</td><td>Pass</td></tr>
 <tr><td>TC-17</td><td>Rejected claim</td><td>proof does not match</td><td>REJECT, item back to OPEN</td><td>Pass</td></tr>
 </table>
 <h3>5.12.3 Source code and how to run</h3>
@@ -622,13 +622,13 @@ security@campus.edu (staff), admin@campus.edu (admin)</div>
 <h2>5.13 Team Roles and Contribution Matrix</h2>
 <table class="small">
 <tr><th>Student name</th><th>Student ID</th><th>Section</th><th>Role(s)</th><th>Report sections written</th><th>Diagrams produced</th><th>Code / modules developed</th><th>Other contributions</th></tr>
-<tr><td>Yousif Aslan</td><td>2309115995</td><td>1</td><td>Project Manager</td><td>5.1, 5.5, 5.13</td><td>WBS, PERT, Gantt</td><td>server.js, src/app.js, repository setup</td><td>Coordination, live demo, final editing</td></tr>
+<tr><td>Yousif Aslan</td><td>2309115995</td><td>1</td><td>Project Manager</td><td>5.1, 5.5, 5.13</td><td>WBS, PERT, Gantt</td><td>server.js, src/app.js, repository setup</td><td>Coordination, video, final editing</td></tr>
 <tr><td>Ferhad Ali</td><td>220911686</td><td>1</td><td>Business Analyst</td><td>5.2, 5.4</td><td>Fishbone</td><td>—</td><td>Survey</td></tr>
 <tr><td>Ward Ayad</td><td>210901114</td><td>1</td><td>UX/UI Designer</td><td>5.6 (use cases, user stories, activity)</td><td>Use case, activity ×2 (user flows)</td><td>UI flow review</td><td>Screen flow design</td></tr>
 <tr><td>Khalid Ahmed Hagi-Ainte</td><td>220911368</td><td>1</td><td>QA / Test Engineer</td><td>5.3, 5.6 (DFD, decision table), 5.15</td><td>DFD context, L0, L1; decision table</td><td>src/services/claimDecision.js, tests/</td><td>Test cases and execution, reference checking</td></tr>
 <tr><td>Saleh Almasaadi</td><td>2409115323</td><td>2</td><td>System Architect</td><td>5.8</td><td>Architecture, ER, component, deployment</td><td>src/db.js, repositories, routes, auth middleware</td><td>Security review</td></tr>
 <tr><td>Abdulrahman Mansour</td><td>2309116475</td><td>2</td><td>Backend Developer</td><td>5.7</td><td>Class, sequence ×2, state ×2</td><td>itemStateMachine.js, notificationService.js, lostFoundService.js</td><td>Design patterns</td></tr>
-<tr><td>Çınar Sabancı</td><td>2409115637</td><td>2</td><td>Frontend / Mobile Developer</td><td>5.12 (implementation, screenshots)</td><td>Screenshots</td><td>public/ (all screens)</td><td>Demo laptop</td></tr>
+<tr><td>Çınar Sabancı</td><td>2409115637</td><td>2</td><td>Frontend / Mobile Developer</td><td>5.12 (implementation, screenshots)</td><td>Screenshots</td><td>public/ (all screens)</td><td>Presents the working system (slide 13)</td></tr>
 <tr><td>Bashir Alzoubi</td><td>2409115364</td><td>2</td><td>Value / Finance Analyst</td><td>5.9, 5.10, 5.11</td><td>Decision matrix, cost–benefit table</td><td>src/services/matchingService.js</td><td>NPV / ROI calculations</td></tr>
 </table>
 <p><b>Approval:</b> all group members have read and approved this matrix (approval given in the group's written chat on 29 Nov 2026).</p>

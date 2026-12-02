@@ -277,9 +277,9 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
     txt(s, feas[i][1], { x: 5.75, y: y + 0.3, w: 3.75, h: 0.28, fontSize: 11.5, color: C.accent5 });
   }
 
-  // ===== 13. Live demo =====
-  s = newSlide("Demo", "12  Working system", "Live demo", "Yousif (talks) + Çınar (laptop)", 30,
-    "Now the live demo. (Çınar logs in as Ayşe.) Ayşe sees a 91 percent match for her lost earbuds and claims them by describing the hidden details. (Log in as Security.) The earbuds are high value, so rule R4 asks for an admin. (Log in as Admin.) The admin approves and Ayşe gets a six-digit code. Staff enter the code, and the case is closed.");
+  // ===== 13. Working system =====
+  s = newSlide("Demo", "12  Working system", "How the app works", "Çınar", 25,
+    "This is our working app. Ayşe sees a 91 percent match for her lost earbuds and claims them by describing the hidden details. The earbuds are high value, so the Security Office check triggers rule R4 and an admin must approve. The admin approves, Ayşe gets a one-time six-digit code, staff enter it, and the case is closed. The full demo is in our video.");
   const demo = ["Ayşe sees a 91% match for her earbuds", "She claims them by describing hidden details", "Security: high-value item → rule R4 needs admin", "Admin approves → Ayşe gets a 6-digit code", "Staff enter the code → item returned"];
   for (let i = 0; i < demo.length; i++) {
     const y = 1.45 + i * 0.72;
@@ -294,7 +294,7 @@ async function icon(Comp, color = "FFFFFF", size = 256) {
   s = newSlide("Conclusion", "13  Conclusion", "A working, verified, valuable system", "Yousif", 10,
     "To conclude: we defined a real campus problem, designed the system with full analysis and design models, showed its value with NPV and ROI, and built a working, tested application. Thank you, we are happy to take questions.");
   const concl = [[fa.FaLightbulb, "Clear problem", "Real campus need, 18 causes analysed"], [fa.FaSitemap, "Solid design", "19 diagrams, 5 design patterns"],
-    [fa.FaGem, "Real value", "NPV 204,008 TL, payback 10.4 months"], [fa.FaCogs, "Tested app", "17 / 17 tests, live demo"]];
+    [fa.FaGem, "Real value", "NPV 204,008 TL, payback 10.4 months"], [fa.FaCogs, "Tested app", "17 / 17 tests, working app"]];
   for (let i = 0; i < 4; i++) {
     const x = 0.5 + (i % 2) * 4.6, y = 1.45 + Math.floor(i / 2) * 1.35;
     card(s, x, y, 4.4, 1.2, concl[i][1] + " card");
@@ -319,8 +319,7 @@ p { margin: 0; } .act { color: #d46ba8; font-style: italic; } .box { background:
 </style></head><body><h1>Find It On Campus · Presentation Script</h1>
 <div class="sub">SWE307 · Group 10 · ${SCRIPT.length} slides · about ${Math.round(total / 6) / 10} minutes. Read only your part, slowly and clearly.</div>
 ${SCRIPT.map((x) => `<div class="slide"><div class="head"><span>Slide ${x.n} · ${esc(x.title)}</span><span class="who">${esc(x.who)}</span><span class="time">${x.secs} sec</span></div><p>${esc(x.say)}</p></div>`).join("\n")}
-<div class="box"><b>Demo laptop (Çınar / Yousif)</b><ul><li>Before class: <code>npm run reset</code>, then <code>npm start</code>, open <b>localhost:3000</b>.</li>
-<li>Use the demo buttons on the login page (password <b>demo1234</b>): Student Ayşe, Security staff, Admin.</li><li>If the demo fails, show the screenshots in report section 5.12.</li></ul></div></body></html>`;
+</body></html>`;
   fs.writeFileSync(path.join(OUTDIR, "script.html"), html);
   console.log("wrote", OUT, "| slides:", SCRIPT.length, "| total seconds:", total);
 })().catch((e) => { console.error(e); process.exit(1); });

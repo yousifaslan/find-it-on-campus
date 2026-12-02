@@ -14,6 +14,14 @@ export function httpError(status, message) {
 
 const isStaff = (user) => user && (user.role === 'staff' || user.role === 'admin');
 
+// The handover code is a secret between the system and the owner: only the claimant
+// receives it, so staff (and the finder) must get it from the owner at the desk.
+function hideCode(claim, user) {
+  if (!claim || claim.claimant_id === user.id) return claim;
+  const { handover_code, ...rest } = claim;
+  return { ...rest, handover_code: null };
+}
+
 export class LostFoundService {
   constructor({ items, matches, claims, users, bus, matching }) {
     Object.assign(this, { items, matches, claims, users, bus, matching });
@@ -78,7 +86,7 @@ export class LostFoundService {
     if (!item) throw httpError(404, 'Item not found.');
     const result = { item: this.toPublic(item, user) };
     if (isStaff(user) || item.reporter_id === user.id) result.matches = this.matches.forItem(id);
-    if (isStaff(user) || item.reporter_id === user.id) result.claims = this.claims.list({ foundItemId: id });
+    if (isStaff(user) || item.reporter_id === user.id) result.claims = this.claims.list({ foundItemId: id }).map((c) => hideCode(c, user));
     result.myClaim = this.claims.activeFor(id, user.id) || null;
     return result;
   }
@@ -124,7 +132,7 @@ export class LostFoundService {
   }
 
   listClaims(user, filters = {}) {
-    if (isStaff(user)) return this.claims.list(filters);
+    if (isStaff(user)) return this.claims.list(filters).map((c) => hideCode(c, user));
     return this.claims.list({ ...filters, claimantId: user.id });
   }
 
@@ -153,7 +161,7 @@ export class LostFoundService {
       updated = this.claims.update(claimId, base); // stays pending (NEED_ID / NEED_ADMIN)
     }
     this.bus.emit('claim.decided', { claim: updated, item, action: decision.action, reason: decision.reason });
-    return { claim: updated, decision };
+    return { claim: hideCode(updated, user), decision };
   }
 
   handOver(user, claimId, code) {
@@ -171,7 +179,7 @@ export class LostFoundService {
     }
     const updated = this.claims.update(claimId, { status: 'returned', returned_at: new Date().toISOString() });
     this.bus.emit('item.returned', { claim: updated, item });
-    return updated;
+    return hideCode(updated, user);
   }
 
   // ---------- Admin ----------

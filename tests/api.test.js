@@ -71,10 +71,12 @@ test('TC-16 full flow: report -> auto match -> claim -> decision table -> code h
   // Admin approves -> handover code
   const d2 = (await call(`/claims/${claim.id}/decide`, { method: 'POST', token: admin, body: { idChecked: true, proofMatches: true } })).data;
   assert.equal(d2.decision.action, 'APPROVE');
-  assert.match(d2.claim.handover_code, /^\d{6}$/);
+  assert.equal(d2.claim.handover_code, null); // staff never receive the code
+  const code = (await call('/claims', { token: ayse })).data.find((c) => c.id === claim.id).handover_code;
+  assert.match(code, /^\d{6}$/);
 
-  assert.equal((await call(`/claims/${claim.id}/handover`, { method: 'POST', token: security, body: { code: '000000' === d2.claim.handover_code ? '111111' : '000000' } })).status, 400);
-  const done = await call(`/claims/${claim.id}/handover`, { method: 'POST', token: security, body: { code: d2.claim.handover_code } });
+  assert.equal((await call(`/claims/${claim.id}/handover`, { method: 'POST', token: security, body: { code: code === '000000' ? '111111' : '000000' } })).status, 400);
+  const done = await call(`/claims/${claim.id}/handover`, { method: 'POST', token: security, body: { code } });
   assert.equal(done.data.status, 'returned');
   assert.equal((await call(`/items/${found.id}`, { token: security })).data.item.status, 'RETURNED');
   assert.equal((await call(`/items/${lostRes.item.id}`, { token: ayse })).data.item.status, 'RETURNED');

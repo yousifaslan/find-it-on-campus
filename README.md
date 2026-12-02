@@ -1,7 +1,30 @@
 # Find It On Campus 🔎
 
 A campus lost-and-found system for students and the Security Office.
-SWE307 – Software Systems Analysis and Design, Fall 2026 term project.
+SWE307 – Software Systems Analysis and Design, Fall 2026 term project · İstinye University · **Group 10**.
+
+![Approved claim with one-time handover code](docs/report/screenshots/08-approved-code.jpg)
+
+## Project documents
+| Document | File |
+|----------|------|
+| 📄 Report (sections 5.1–5.15) | [docs/report/Find_It_On_Campus_Report_Group10.pdf](docs/report/Find_It_On_Campus_Report_Group10.pdf) |
+| 📊 Presentation | [docs/presentation/Find_It_On_Campus_Group10.pptx](docs/presentation/Find_It_On_Campus_Group10.pptx) |
+| 🧩 Diagrams (19, UML / DFD / ER / PERT…) | [docs/diagrams/](docs/diagrams/) |
+| 🧮 All calculations (FPA, COCOMO, PERT, NPV/ROI) | [docs/report/calculations.txt](docs/report/calculations.txt) |
+| 📋 Survey responses (16) | [docs/report/survey/survey_responses.csv](docs/report/survey/survey_responses.csv) |
+
+## Team
+| Student | ID | Role |
+|---------|----|------|
+| Yousif Aslan (leader) | 2309115995 | Project Manager |
+| Ferhad Ali | 220911686 | Business Analyst |
+| Ward Ayad | 210901114 | UX/UI Designer |
+| Khalid Ahmed Hagi-Ainte | 220911368 | QA / Test Engineer |
+| Saleh Almasaadi | 2409115323 | System Architect |
+| Abdulrahman Mansour | 2309116475 | Backend Developer |
+| Çınar Sabancı | 2409115637 | Frontend / Mobile Developer |
+| Bashir Alzoubi | 2409115364 | Value / Finance Analyst |
 
 ## What it does
 - **Report** lost or found items (category, campus location, date, description).
@@ -9,7 +32,7 @@ SWE307 – Software Systems Analysis and Design, Fall 2026 term project.
 - **Notifications** when a possible match is found.
 - **Privacy-safe claims**: found items hide their details; the owner must describe them to prove ownership.
 - **Decision table** at the Security Office decides each claim (student ID, proof, high-value item, admin).
-- **Verified handover** with a one-time 6-digit code.
+- **Verified handover** with a one-time 6-digit code that only the owner receives (staff never see it, so the owner must come in person).
 - **30-day expiry** of unclaimed found items, and an office dashboard with statistics.
 
 ## Run it
