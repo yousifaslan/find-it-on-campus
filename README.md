@@ -10,6 +10,7 @@ SWE307 – Software Systems Analysis and Design, Fall 2026 term project · İsti
 |----------|------|
 | 📄 Report (sections 5.1–5.15) | [docs/report/Find_It_On_Campus_Report_Group10.pdf](docs/report/Find_It_On_Campus_Report_Group10.pdf) |
 | 📊 Presentation | [docs/presentation/Find_It_On_Campus_Group10.pptx](docs/presentation/Find_It_On_Campus_Group10.pptx) |
+| 🎬 Video (1:57) | [docs/video/Find_It_On_Campus_Video_Group10.mp4](docs/video/Find_It_On_Campus_Video_Group10.mp4) |
 | 🧩 Diagrams (19, UML / DFD / ER / PERT…) | [docs/diagrams/](docs/diagrams/) |
 | 🧮 All calculations (FPA, COCOMO, PERT, NPV/ROI) | [docs/report/calculations.txt](docs/report/calculations.txt) |
 | 📋 Survey responses (16) | [docs/report/survey/survey_responses.csv](docs/report/survey/survey_responses.csv) |
